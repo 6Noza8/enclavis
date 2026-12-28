@@ -1,0 +1,7 @@
+interface:
+  display_name: "Enclavis 编程助手"
+  short_description: "按最新版本工作台的语法写、跑、验证 Enclavis 代码"
+  default_prompt: "使用 $enclavis-coding 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
