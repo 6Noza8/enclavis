@@ -1,0 +1,39 @@
+name: import-extras
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-extras.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch skill pack
+        run: |
+          curl -fL --retry 2 --retry-delay 3 --max-time 300 -o /tmp/skill.zip \
+            "https://aka.doubaocdn.com/s/Vo5voVBSz2"
+          unzip -q /tmp/skill.zip -d /tmp/skill
+          mkdir -p skill
+          rsync -a /tmp/skill/enclavis-coding/ skill/enclavis-coding/
+          ls -R skill | head -30
+      - name: Fetch handover guide
+        run: |
+          curl -fL --retry 2 --retry-delay 3 --max-time 120 -o /tmp/handover.zip \
+            "https://aka.doubaocdn.com/s/VET34rkSyv"
+          unzip -qo /tmp/handover.zip -d .
+          ls -l *交接* || true
+      - name: Commit and push
+        run: |
+          git config user.name "6Noza8"
+          git config user.email "hehe0216@outlook.com"
+          rm -f .github/workflows/import-extras.yml
+          git add -A
+          git commit -m "add Enclavis skill pack (v2.4.4) and handover/debug guide" || echo 'nothing to commit'
+          git push origin HEAD:main
