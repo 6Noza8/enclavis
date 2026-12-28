@@ -1,0 +1,7 @@
+// X25 · any 变量的算术：不许 JS 算出 1x / NaN，不许 Python 抛裸 Traceback
+Start[Main]
+	Claim a
+		Type <any>
+	a Is "x"
+	Print 1 + a, nxtl
+End[Main]

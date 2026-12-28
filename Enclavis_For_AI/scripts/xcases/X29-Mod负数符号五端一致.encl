@@ -1,0 +1,8 @@
+// X29（v2.4.4 / E2）：取余统一为「截断取余」，符号跟被除数（C++ fmod / JS % / Java % / C# %）
+Start[Main]
+	Print "a=", Mod(-7, 2), nxtl
+	Print "b=", Mod(7, -2), nxtl
+	Print "c=", Mod(-7, -2), nxtl
+	Print "d=", Mod(7, 2), nxtl
+	Print "e=", Div(-7, 2), nxtl
+End[Main]

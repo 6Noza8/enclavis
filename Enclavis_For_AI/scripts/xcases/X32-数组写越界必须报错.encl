@@ -1,0 +1,9 @@
+// X32（v2.4.4 / E5）：写越界必须报错，不许静默扩容（与读越界同口径）
+Start[Main]
+	Claim a
+		Type <array>
+	a Is [1, 2]
+	Print "before", nxtl
+	a[5] Is 9
+	Print "after", nxtl
+End[Main]

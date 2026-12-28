@@ -1,0 +1,13 @@
+// 现象：文档/清单写「文件名全局唯一」，实际同名文件可建在不同目录，
+//       直到某处按短名操作才报「有 2 个同名项」，错误出现在跟起因无关的行
+// 期望：CreateFile 时就拒绝重名，或彻底支持「目录 + 短名」
+Start[Main]
+	Load #Enfile To [Main]
+	CreateFolder [a] To [C://]
+	CreateFolder [b] To [C://]
+	CreateFile [same.txt] To [C://a]
+	CreateFile [same.txt] To [C://b]
+	Print "FileCount=", FileCount(), nxtl
+	Openfile [same.txt] From [C://a]
+	Endfile [same.txt]
+End[Main]

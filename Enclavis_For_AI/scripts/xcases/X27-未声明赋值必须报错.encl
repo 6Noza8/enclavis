@@ -1,0 +1,4 @@
+Start[Main]
+	x Is 5
+	Print x
+End[Main]

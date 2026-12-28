@@ -1,0 +1,132 @@
+// ============================================
+// Enclavis 全功能示例：成绩小工具
+// 运行后按提示逐条输入；示例走一遍：班级名 → 分数若干（负数结束）→ 是否重来
+// ============================================
+Buildenvironment[Main]
+Buildenvironment[Tools]
+
+// ---------- 可被 Import 的工具环境 ----------
+Start[Tools] If Called
+	Claim grade
+		Type <func>
+		Structure (score <real>)
+		Returntype <str>
+		If score >= 90
+			Return "A"
+		Else
+			If score >= 75
+				Return "B"
+			Else
+				If score >= 60
+					Return "C"
+				Else
+					Return "D"
+
+	Claim fact
+		Type <func>
+		Structure (n <int>)
+		Returntype <int>
+		If n <= 1
+			Return 1
+		Return n * fact(n - 1)
+End[Tools]
+
+// ---------- 主环境 ----------
+Start[Main]
+	Import grade From [Tools]
+	Import fact From [Tools]
+
+	Const Pi Is 3.14159
+	Const PassLine Is 60
+
+	Claim name
+		Type <str>
+	Claim again, line
+		Type <str>
+	Claim scores
+		Type <array>
+		Structure (math <real>, eng <real>, art <real>)
+	Claim seat
+		Type <array>
+		Structure (<int>:0;2, <int>:0;2)
+	Claim i, j, times, pass, dice
+		Type <int>
+	Claim total, avg
+		Type <real>
+	Claim stop, cont, ok
+		Type <bool>
+	Claim tag
+		Type <char>
+
+	Print "==== Enclavis 全功能示例 ====", nxtl
+	Print "Pi=", Pi, "  PassLine=", PassLine, nxtl
+
+	// 1) 数组字面量 + 0 起下标 + 具名字段
+	scores Is [88.5, 74, 95.5]
+	Print "字面量：", scores, "  长度=", Len(scores), nxtl
+	Print "scores[0]=", scores[0], "  scores.art=", scores["art"], nxtl
+
+	// 2) 二维网格
+	For i Is 0 To 2 By 1
+		For j Is 0 To 2 By 1
+			seat[i][j] Is i * 3 + j
+	Print "网格 seat[1][2]=", seat[1][2], "  行数=", Len(seat), "  列数=", Len(seat[0]), nxtl
+
+	// 3) Repeat + While + If/Else 统计（每轮重新询问班级名）
+	stop Is FALSE
+	Repeat
+		Enter name
+		Print "班级：", name, "（", Len(name), " 个字）", nxtl
+		total Is 0
+		times Is 0
+		pass Is 0
+		Print "请逐个输入分数，负数结束：", nxtl
+		cont Is TRUE
+		While cont = TRUE
+			Enter avg
+			If avg < 0
+				cont Is FALSE
+			Else
+				times Is times + 1
+				total Is total + avg
+				If avg >= PassLine
+					pass Is pass + 1
+				Print "  ", avg, " 分 → 等级 ", grade(avg), nxtl
+
+		If times > 0
+			Print "平均分=", Round(total / times, 2), nxtl
+			Print "及格 ", pass, " / ", times, "，及格率 ", Roundup(pass / times * 100, 1), "%", nxtl
+			Print "整除 Div(7,2)=", Div(7, 2), "  取余 Mod(7,2)=", Mod(7, 2), nxtl
+		Else
+			Print "这次没输入任何分数。", nxtl
+
+		// 5) 内置函数一览
+		Print "Round(2.345,2)=", Round(2.345, 2), "  Roundup(2.341,2)=", Roundup(2.341, 2), "  Rounddown(2.349,2)=", Rounddown(2.349, 2), nxtl
+		Print "Cut<str>(\"Enclavis\",1,2)=", Cut<str>("Enclavis", 1, 2), nxtl
+		Print "Cut<int>(1234,1,2)=", Cut<int>(1234, 1, 2), nxtl
+		dice Is Rand(1, 6, 0)
+		Print "掷骰子 Rand(1,6,0)=", dice, nxtl
+		Print "递归 fact(5)=", fact(5), nxtl
+
+		// 6) 字符与类型判断
+		tag Is 'V'
+		ok Is tag = 'V'
+		Print "字符 ", tag, " 是 V？", ok, nxtl
+		Print "Def: ", Def(1), " ", Def(1.5), " ", Def("s"), " ", Def(TRUE), " ", Def(tag), " ", Def(scores), nxtl
+
+		// 7) 虚拟文件读写
+		Openfile [report.txt]
+			Write "class=" & name To [report.txt]
+			Read line From [report.txt]
+		Endfile [report.txt]
+		Print "文件读回：", line, nxtl
+
+		// 8) 重开一局
+		Print "再来一次？输入 Y 继续，N 结束：", nxtl
+		Enter again
+		If again = "N" or again = "n"
+			stop Is TRUE
+	Until stop = TRUE
+
+	Print "结束，report.txt 里留了最后一次的班级名。", nxtl
+End[Main]

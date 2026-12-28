@@ -1,0 +1,5 @@
+steps=1200001
+#error
+运行错误：执行步数超过上限 1200000（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）
+---
+

@@ -1,0 +1,13 @@
+// 现象：= 不检查类型，数字与字符串按字符串比较
+// 期望：If 判为假（或直接报类型错误，和 < 一致）
+// 实际：打印「误判成立」
+Start[Main]
+	Claim n
+		Type <int>
+	n Is 18
+	If n = "18"
+		Print "误判成立", nxtl
+	Else
+		Print "正常", nxtl
+	Print 1 = "1", nxtl
+End[Main]

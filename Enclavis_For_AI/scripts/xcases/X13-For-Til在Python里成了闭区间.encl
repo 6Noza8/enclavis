@@ -1,0 +1,17 @@
+// v2.4.0 验收 2.2：For … Til 是开区间，五个目标必须一致（Python 曾多跑一轮）
+Start[Main]
+	Claim i
+		Type <int>
+	For i Is 0 Til 3
+		Print i, " ", nxtl
+	Print "|end=", i, nxtl
+	For i Is 0 Til 0
+		Print "不该执行", nxtl
+	Print "|empty-end=", i, nxtl
+	For i Is 5 Til 1 By -1
+		Print i, " ", nxtl
+	Print "|down-end=", i, nxtl
+	For i Is 0 To 2
+		Print i, " ", nxtl
+	Print "|to-end=", i, nxtl
+End[Main]

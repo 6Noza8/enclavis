@@ -1,0 +1,50 @@
+// ==========================================
+// Engraphics · closedshape 示例
+// 形状在 Claim 块里“录制”，不立刻落笔；Fill / Draw 才真正画出来
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+
+	Claim i, k
+		Type <int>
+	Claim r, dx
+		Type <real>
+
+	// 五角星（录制时以海龟当前位置为中心，海龟本身不动）
+	Claim star
+		Type <closedshape>
+		SetColor("#e03131")
+		SetWidth(3)
+		For i Is 0 To 4 By 1
+			Forward(140)
+			Right(144)
+	Print "star = ", star, nxtl
+
+	// 圆
+	r Is 60
+	Claim ring
+		Type <closedshape>
+		SetColor("#1971c2")
+		SetWidth(2)
+		Circle(r)
+
+	// 填充、改色、移动后再画一遍
+	Fill(star)
+	ChangeColor(star, "#868e96")
+	Move(star, 190, 0)
+	Fill(star)
+
+	Move(ring, -160, 0)
+	Fill(ring)
+	ChangeColor(ring, "#2f9e44")   // 大写 C 的别名
+	Move(ring, 0, 180)
+	Fill(ring)
+
+	// 只要轮廓就 Draw
+	Move(star, -95, 160)
+	Draw(star)
+
+	Print "绘制完成：两版五角星 + 两版圆 + 一份轮廓", nxtl
+End[Main]

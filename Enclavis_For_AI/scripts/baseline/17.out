@@ -1,0 +1,10 @@
+steps=22
+---
+==== 虚拟文件系统 ====
+两个固定虚拟盘：[C:, D:]
+读回：第一行：hello enclavis
+C://test 下：[Example1, note1.txt]
+其中的文件夹：[Example1]
+总文件数：1
+D://x 存在吗？FALSE
+切到「虚拟文件」页可以看目录树。

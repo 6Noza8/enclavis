@@ -1,0 +1,9 @@
+// X24 · any 变量的比较：转译期判不出来，必须运行期报类型错误（不许静默 TRUE）
+Start[Main]
+	Claim a
+		Type <any>
+	a Is 1
+	Print "before", nxtl
+	Print a < "2", nxtl
+	Print "after", nxtl
+End[Main]

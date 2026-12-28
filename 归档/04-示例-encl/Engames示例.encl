@@ -1,0 +1,58 @@
+// ==========================================
+// Engames · 接球小游戏：← → 移动挡板，Esc 退出
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+	Load #Engames To [Main]
+
+	Claim px, bx, by, score
+		Type <real>
+
+	px Is 275
+	by Is 0
+	bx Is Rand(80, 560, 0)
+	score Is 0
+
+	Print "← → 移动挡板接住红球，接到 5 个即胜利，Esc 随时退出", nxtl
+	Hud(240, 458, "← → 移动挡板    Esc 退出")
+
+	Repeat
+		If Key("ArrowLeft")
+			px Is Clamp(px - 9, 0, CanvasW() - 90)
+		If Key("ArrowRight")
+			px Is Clamp(px + 9, 0, CanvasW() - 90)
+		If Key("Escape")
+			Exit
+
+		by Is by + 5
+
+		If by > 430
+			If Dist(bx, by, px + 45, 436) < 52
+				score Is score + 1
+				Print "接到！score=", score, nxtl
+			bx Is Rand(80, 560, 0)
+			by Is 0
+
+		Clear()
+		PenUp()
+		SetWidth(1)
+		SetColor("#e03131")
+		GoTo(bx, by)
+		Dot(9)
+
+		SetColor("#1971c2")
+		SetWidth(12)
+		GoTo(px, 436)
+		PenDown()
+		Forward(90)
+		PenUp()
+
+		Scoreboard("得分: ", score)
+		Frames(1)
+	Until score >= 5 or Now() > 8000
+
+	Clear()
+	Print "游戏结束，得分 ", score, nxtl
+End[Main]

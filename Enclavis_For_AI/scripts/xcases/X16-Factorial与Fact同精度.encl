@@ -1,0 +1,8 @@
+// v2.4.0 验收 2.5：Factorial 是 Fact 的别名，越界文案与边界必须一致
+Start[Main]
+	Load #Enmaths To [Main]
+	Print Fact(5), nxtl
+	Print Factorial(5), nxtl
+	Print Fact(19), nxtl
+	Print Fact(20), nxtl
+End[Main]

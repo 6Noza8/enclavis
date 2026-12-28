@@ -1,0 +1,13 @@
+// 现象：函数体内给外层变量赋值，解释器改的是全局，转译目标是新局部变量
+// 期望：99
+// 实际：解释器 99；JS/Python 1；C++ 直接编译失败（'g' was not declared in this scope）
+Start[Main]
+	Claim g
+		Type <int>
+	g Is 1
+	Claim f
+		Type <func>
+		g Is 99
+	f()
+	Print g, nxtl
+End[Main]

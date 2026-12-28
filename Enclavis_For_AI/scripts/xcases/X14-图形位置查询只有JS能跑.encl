@@ -1,0 +1,14 @@
+// v2.4.0 验收 2.3：PosX / PosY 在 JS 目标必须可用（其余目标按设计运行期报错，故只比 JS）
+// xcheck: js
+Start[Main]
+	Load #Engraphics To [Main]
+	Clear()
+	Home()
+	Print PosX(), ",", PosY(), nxtl
+	GoTo(12, 34)
+	Print PosX(), ",", PosY(), nxtl
+	Right(90)
+	Forward(5)
+	Print PosX(), ",", PosY(), nxtl
+	Print "angle=", Angle(), nxtl
+End[Main]

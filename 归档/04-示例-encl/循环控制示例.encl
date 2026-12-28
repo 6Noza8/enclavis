@@ -1,0 +1,57 @@
+// Enclavis 示例：循环控制（Repeat…Forever / Break / Continue / Exit）
+// 四段演示：奇偶筛选、无限循环收尾、嵌套只跳最内层、条件中途退出
+Start[Main]
+	Load #Engames To [Main]
+	Load #Engraphics To [Main]
+	Clear()
+
+	Claim i, j
+		Type <int>
+	Claim n
+		Type <int>
+
+	Print "=== 1. For + Continue：只打奇数 ===", nxtl
+	For i Is 1 To 9 By 1
+		If Mod(i, 2) = 0
+			Continue
+		Print i, " ", nxtl
+	Print nxtl
+
+	Print "=== 2. Repeat…Forever + Break ===", nxtl
+	i Is 0
+	Repeat
+		i Is i + 1
+		If i > 3
+			Break
+		Print "第 ", i, " 次", nxtl
+	Forever
+
+	Print nxtl, "=== 3. 嵌套：Break 只跳出最内层 ===", nxtl
+	For i Is 1 To 2 By 1
+		For j Is 1 To 5 By 1
+			If j = 3
+				Break
+			Print i, "-", j, "  ", nxtl
+
+	Print nxtl, "=== 4. While + Continue：跳过 4 ===", nxtl
+	i Is 0
+	While i < 6
+		i Is i + 1
+		If i = 4
+			Continue
+		Print i, " ", nxtl
+	Print nxtl
+
+	Print nxtl, "=== 5. 画布上的 Forever 循环（Esc 结束）===", nxtl
+	i Is 0
+	Repeat
+		i Is i + 1
+		HudClear()
+		Hud(20, 24, "帧 " & i & "　按 Esc 结束")
+		Hud(20, 50, "鼠标 " & MouseX() & "," & MouseY())
+		If Key("Escape") or i > 60
+			Break
+		Frames(1)
+	Forever
+	Print "循环跑了 ", i, " 帧", nxtl
+End[Main]

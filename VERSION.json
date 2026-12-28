@@ -1,0 +1,204 @@
+{
+  "name": "Enclavis Workbench",
+  "version": "2.4.4",
+  "released": "2026-12-28",
+  "entry": "Enclavis工作台.html",
+  "bytes": 920466,
+  "md5": "3a5d14e01d41ee55062d501878f32dc2",
+  "sha256": "7269d5604d5c38917594e621946c052c146f386746a775a7f99bcd948f4b58c8",
+  "runtime": {
+    "form": "single-file HTML",
+    "offline": true,
+    "network": "none",
+    "storage": [
+      "localStorage: enclavis:lang, 草稿与最近版本"
+    ],
+    "browsers": "Chrome / Edge / Safari 新版"
+  },
+  "views": [
+    "compiler",
+    "transpiler"
+  ],
+  "ui_languages": [
+    "zh",
+    "en"
+  ],
+  "transpile_targets": [
+    "javascript",
+    "python",
+    "cpp",
+    "java",
+    "csharp"
+  ],
+  "api": {
+    "libraries": 6,
+    "library_names": [
+      "Engraphics",
+      "Engames",
+      "Enmusic",
+      "Enfonts",
+      "Enfile",
+      "Enmaths"
+    ],
+    "library_functions": 144,
+    "global_builtin_calls": 11,
+    "global_constants": 5,
+    "step_limit": 1200000,
+    "surface": "Enclavis_For_AI/api/api_surface.json",
+    "signatures": "Enclavis_For_AI/api/signatures.md"
+  },
+  "baselines": {
+    "smoke_steps": 4,
+    "tree_steps": 125,
+    "audit": {
+      "samples": 6,
+      "targets": 5,
+      "runs": 30,
+      "errors": 0,
+      "notices": 60,
+      "syntax_or_bracket_issues": 0,
+      "roundtrip_failures": 0
+    },
+    "roundtrip_match_pct": 93.1,
+    "xcheck": {
+      "groups": 31,
+      "consistent": 31,
+      "na": 3,
+      "with_java": 28,
+      "with_csharp": 28
+    },
+    "samples18": {
+      "ok": 15,
+      "fail": 0,
+      "skip": 3
+    },
+    "ctlcheck": {
+      "groups": 6,
+      "pass": 6
+    },
+    "ui_smoke": {
+      "checks": 6,
+      "pass": 6
+    }
+  },
+  "docs": {
+    "human_guide": "Enclavis工作台-使用指南.md",
+    "ai_bundle": "Enclavis_For_AI/",
+    "ai_guide": "Enclavis_For_AI/Enclavis-AI使用指南.md",
+    "ai_guide_root_copy": "Enclavis-AI使用指南.md",
+    "agents_contract": "AGENTS.md",
+    "lineage": "Enclavis-文件谱系梳理.md"
+  },
+  "layout": {
+    "entry_docs": [
+      "README.md",
+      "AGENTS.md",
+      "VERSION.json",
+      "MANIFEST.sha256",
+      "Enclavis工作台-使用指南.md",
+      "Enclavis-AI使用指南.md",
+      "Enclavis-文件谱系梳理.md"
+    ],
+    "scripts": "scripts/",
+    "examples": "examples/",
+    "screenshots_current": "截图/",
+    "archive_readonly": "归档/",
+    "package": "Enclavis工作台-v2.4.4.zip",
+    "package_contents": [
+      "Enclavis工作台.html",
+      "7 个入口文档（README / AGENTS / VERSION.json / MANIFEST.sha256 / 使用指南 / AI 使用指南 / 文件谱系）",
+      "Enclavis_For_AI/（SKILL.md、syntax、errors、transpiler、api/、references/、scripts/、baseline/）",
+      "examples/",
+      "截图/（16 张）",
+      "归档/（5 组 51 个文件，只读）"
+    ]
+  },
+  "verify": "bash scripts/verify.sh",
+  "superseded": [
+    {
+      "file": "Enclavis编译器.html",
+      "version": "1.4.3",
+      "reason": "无转译器，已并入工作台"
+    },
+    {
+      "file": "Enclavis转译器.html",
+      "version": "1.1.0",
+      "reason": "独立转译器，已并入工作台"
+    },
+    {
+      "file": "Enclavis工作台-v2.2.0.zip",
+      "version": "2.2.0",
+      "reason": "旧快照，缺 v2.3.0 功能"
+    },
+    {
+      "file": "Enclavis工作台-指南合集.zip",
+      "version": "2.2.0",
+      "reason": "只有指南，不含 HTML"
+    },
+    {
+      "file": "Enclavis工作台-v2.4.1.zip",
+      "version": "2.4.1",
+      "reason": "H3/H4 未收尾、H5 文档矛盾未清，且发现 N1–N4（运行 JS 误报超时、RT.err 不中止、any 绕过检查、收尾口径），由 2.4.2 / 2.4.3 取代"
+    },
+    {
+      "file": "Enclavis工作台-v2.4.2.zip",
+      "version": "2.4.2",
+      "reason": "复验发现 R10 递归在 Java/C# 编译失败（any 装箱不全）与未声明赋值五端不一致，由 2.4.3 取代"
+    },
+    {
+      "file": "Enclavis工作台-v2.4.0.zip / -v2.4.0-fixed.zip",
+      "version": "2.4.0",
+      "reason": "同版本早期候选：Java 目标编不过、Java/C# 报错丢输出、1=\"1\" 误判，由 2.4.1 取代"
+    },
+    {
+      "file": "Enclavis工作台-v2.4.3.zip",
+      "version": "2.4.3",
+      "reason": "被 v2.4.4 取代：E1–E8 跨端缺陷修复（字符串比较 / Mod 负数 / Num 字面量 / 返回数组 / 写越界 / C# Cut / 函数内声明）"
+    }
+  ],
+  "known_limits": [
+    "Rust 目标语言未实现",
+    "图形/音频/交互/字体库只在 JavaScript 目标真跑；其余目标转译期给带行号警告，运行到该调用即报错（unsupported），不再伪造 0",
+    "界面文案中英双语；但「版本历史」抽屉的标题/按钮、toast 提示仍是中文原文；运行时错误与语言错误经 EN_ERR 模板表翻译常见项，未收录条目回落中文；生成代码里的注释仍是中文",
+    "虚拟盘 C:/D: 只存在于内存，刷新即丢",
+    "虚拟盘无「当前目录」：文件名（不含目录）全局唯一，CreateFile / CreateFolder 在创建时报重名错误；Rename 撞到别的条目也报错；Copy 是文档化例外（按定义会造同名副本，裸名引用需写完整路径）",
+    "整数只精确到 2^53：Fact/Perm/Comb 越界直接报错；普通 + - * 仍按双精度浮点计算，不做额外检查",
+    "递归深度上限 2000 层"
+  ],
+  "note": "部分内容由豆包 AI 生成",
+  "semantics_revision": "2.4.4",
+  "semantics": {
+    "equality": "= / <> 跨类型：类型不同直接 FALSE / TRUE，不报错（与 JS/Python/C++ 运行时 eq() 一致）；大小比较 < > <= >= 跨类型报类型错误",
+    "step_limit": "唯一来源 Enclavis.MAX_STEPS = 1200000，界面三套循环与无头 interpret() 共用",
+    "error_steps": "错误路径也回填已执行步数（此前恒为 0）",
+    "string_keywords": "字符串字面量内的关键词（如 By）不参与语法判定",
+    "cpp_runtime": "C++ 运行时 eq() 增加「跨类型恒假」兜底模板（原来是 double→bool 隐式转换导致跨类型为真）；fmt()/num() 增加 int / long long 重载，修掉整数字面量引发的编译二义",
+    "scope": "作用域是函数作用域：If/While/For 的块不另建作用域，块内 Claim 的变量出块仍可见（C++/Java/C# 由转译器把声明提到函数首）",
+    "local_write": "函数体内给函数外的变量赋值 = 新建同名局部，外部不变（要带出去用 Return）",
+    "array_copy": "数组按值传递：实参传入与 Return 时五个目标都插 clone，调用方数据不会被改（此前只有解释器深拷贝）",
+    "return_coerce": "Return 按函数声明的 Returntype 转换（C++ 不再出现 rt::Value 直接 return 到 double 的编译错误）",
+    "precision": "<num> 是正式名、<int> 是别名：整数只精确到 2^53 = 9007199254740992；Fact/Perm/Comb 越界报「超出精确整数范围」，五端文案逐字一致；报错前先冲刷输出缓冲",
+    "loop_var": "For 循环正常结束后，循环变量停在最后一个有效值（不是越界值）；一次都没进循环保持原值；Break / Exit 也停在当前有效值。六端一致",
+    "num_format": "real 打印规则：|x|>=1e15 或 0<|x|<1e-6 → 科学计数去尾零（1e+25 / 1.5e-7）；其余整数值打全整数、非整数 6 位去尾零",
+    "recursion": "调用层数上限 2000（错误文案带数字）；文档 §7 同步",
+    "fs_unique": "虚拟盘文件名 / 文件夹名（不含目录）全局唯一：CreateFile / CreateFolder / Rename 在创建时报重名错误；Copy 是文档化例外（会造出同名副本，此后裸名引用会报「有 N 个同名项…请写完整路径」）",
+    "unsupported_call": "非 JavaScript 目标的图形 / 音频 / 交互 / 字体调用改为抛错（带行号诊断），不再静默返回占位",
+    "exit_fact": "Exit 与 Break 同义（转译给 warn 建议改 Break）；Factorial 调用点给 warn 建议改 Fact；新增 PosX()/PosY()",
+    "err_i18n": "英文界面的错误文案经 window.EN_ERR 模板表翻译（前缀 [语义错误] 第 N 行 等也翻译），未收录条目回落中文",
+    "claim_hoist": "Claim 是函数级声明：函数体内任何位置（含从未执行的分支）的 Claim 都在进入函数时生效，初值为类型默认值（num=0 / str=\"\" / bool=FALSE / array 空）",
+    "error_footer": "正常结束 [程序结束 · 共 N 步]；出错 [程序结束 · 出错中断 · 共 N 步]（v2.4.4）",
+    "illegal_control_flow": "循环外的 Break/Continue、函数外的 Return 在转译前即被拒（EN_TRANSPILE 返回 error，界面显示「转译中断」），不再生成跑不起来的代码",
+    "for_til": "For … To n 含 n（闭区间），For … Til n 不含 n（开区间）；Python 目标按方向选 range 端点，与解释器、JS、C++、Java、C# 一致",
+    "diag_line": "转译期与运行期诊断都带真实行号（此前图形/阶乘诊断恒为 0）",
+    "targets_verified": "五个目标语言全部真编译真跑并逐字比对（JS/Python/C++/Java/C#）：xcheck 26 组一致（其中 X14/X18/X19 只比 JS，另 23 组含 Java / C#）；Java 用 ECJ 3.33.0 编到 class 55（Java 11 基线），C# 用 .NET SDK 8.0.428，C++ 用 g++ -std=c++17，Python 3 与 Node 直接跑；本机无 javac、无 Visual Studio，故 Java 走 ECJ、C# 走 dotnet build/run",
+    "err_flush_targets": "Java / C# 的 err() 先冲自己的输出缓冲再抛（原来只 flush 系统流，OB 里的内容会丢）——报告里「C# 已 flush」的说法只对系统流成立",
+    "run_js_stage": "「运行 JS」在页面内一个 iframe srcdoc（有真 document）里执行 生成代码+body，RT.out/nl/flush/err/crash 改走 parent.postMessage 回填 #t-output；5 秒看门狗摘掉画框，下一次运行会先撤掉上一轮的看门狗（否则会误杀新画框）",
+    "bare_name_ambiguity": "裸名（不含目录）在解释器里与生成端同一套规则：先全盘按名查找，单命中就用它，多命中（只可能来自 Copy 造出的同名副本）报「“x” 有 N 个同名项…请写完整路径」，零命中落 C:/name",
+    "operator_type_gate": "类型明确不符时在转译期拒绝、any 走运行期检查：+ - * / ^ 两侧不许是 str/bool/array/nil/char/func/void；< > <= >= 必须双数字或双字符串/字符（任一侧是 any 则放行到运行期）；数值内建实参类型死判；五档诊断文案逐字一致（运算 “+” 需要数字，却得到 str（x）／比较 < 需要两个数字或两个字符串，却得到 int 与 str／运算 “Round” 需要数字，却得到 str（x）），Fact 负数与 / 除零各自统一。any 的运行期检查由各端 aop / acmp / numarg 统一实现（C++ 用 tov() 模板、Java/C# 用 Object + toVal()）。边缘：any 持整数值时 vname() 报 int，即便值来自 <real> 字面量——解释器与五端一致",
+    "undefined_assign": "整个函数里没有 Claim 过某名字就直接赋值（如顶层 x Is 5）→ 五端与解释器同一句「语义错误：变量 “x” 还没有声明（先用 Claim 声明）」并中止；形参不算未声明。此前 JS/Python/C++/Java/C# 会静默建变量",
+    "run_js_error_path": "「运行 JS」的错误路径与成功路径共用同一个终点 finish()：撤 5 秒看门狗、摘 message 监听、追加收尾行；RT.err 打消息后造 Error 并抛（带 __enclavisReported 标记，外壳 catch 去重），因此生成器里「RT.err 后继续」的检查（如 For 的 By 步长不能为 0）真的中止；RT.crash 只 post 不再抛，避免未处理 Promise 拒绝",
+    "cross_target_compare": "< > <= >= 在 C++/Java/C# 由运行时 acmp 做词法比较（v2.4.4）",
+    "mod_sign": "Div/Mod 截断取余，符号跟被除数；五端与解释器一致（v2.4.4 修 Java/C# 的 floor 取模）",
+    "array_write_bounds": "数组写越界一律报错：下标 N 越界（长度 M），五端与解释器同一句（v2.4.4）"
+  }
+}

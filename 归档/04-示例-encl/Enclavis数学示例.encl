@@ -1,0 +1,80 @@
+// ==========================================
+// Enclavis 示例：Enmaths 数学库
+// 三角函数（度）、对数、排列组合、阶乘，顺带把 sin/cos 画出来
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Enmaths To [Main]
+	Load #Engraphics To [Main]
+
+	Claim i
+		Type <int>
+	Claim deg, px, py, ang
+		Type <real>
+
+	// ---------- 1. 三角函数表（单位：度） ----------
+	Print "角度   Sin      Cos      Tan", nxtl
+	For i Is 0 To 180 By 30
+		Print i, "     ", Round(Sin(i), 3), "    ", Round(Cos(i), 3), "    ", nxtl
+		If i = 90
+			Print "Tan 在 90° 无定义", nxtl
+		Else
+			Print Round(Tan(i), 3), nxtl
+
+	Print nxtl, "Sin(30)=", Sin(30), "　Cos(60)=", Cos(60), "　Tan(45)=", Tan(45), nxtl
+	Print "Cot(45)=", Cot(45), "　Sec(60)=", Sec(60), "　Csc(30)=", Csc(30), nxtl
+	Print "ArcSin(0.5)=", ArcSin(0.5), "°　ArcTan2(1,1)=", ArcTan2(1, 1), "°", nxtl
+
+	// ---------- 2. 对数与指数 ----------
+	Print nxtl, "Log(100)=", Log(100), "　Log(8,2)=", Log(8, 2), "　Ln(E())=", Round(Ln(E()), 6), nxtl
+	Print "Log2(1024)=", Log2(1024), "　Exp(0)=", Exp(0), "　Pow(2,10)=", Pow(2, 10), nxtl
+
+	// ---------- 3. 根、阶乘、排列组合 ----------
+	Print nxtl, "Root(16)=", Root(16), "　Root(27,3)=", Root(27, 3), "　Root(-8,3)=", Root(-8, 3), nxtl
+	Print "Fact(6)=", Fact(6), "　Perm(5,2)=", Perm(5, 2), "　Comb(10,3)=", Comb(10, 3), nxtl
+	Print "Gcd(84,36)=", Gcd(84, 36), "　Lcm(6,8)=", Lcm(6, 8), "　Hypot(3,4)=", Hypot(3, 4), nxtl
+
+	// ---------- 4. 画 sin / cos 曲线 ----------
+	Clear()
+	PenUp()
+	SetColor("#dee2e6")
+	SetWidth(1)
+	GoTo(20, 340)
+	PenDown()
+	Forward(600)
+	PenUp()
+
+	SetTextSize(18)
+	SetColor("#212529")
+	TextAt(20, 40, "Sin / Cos 曲线（0° ~ 360°）")
+	SetTextSize(12)
+	SetColor("#868e96")
+	TextAt(20, 62, "横轴 0°~360°，纵轴 -1 ~ 1，红线 sin，蓝线 cos")
+
+	SetWidth(2)
+	SetColor("#e03131")
+	PenUp()
+	For i Is 0 To 600 By 3
+		ang Is i * 360 / 600
+		px Is 20 + i
+		py Is 340 - Sin(ang) * 110
+		GoTo(px, py)
+		PenDown()
+	PenUp()
+
+	SetColor("#1971c2")
+	For i Is 0 To 600 By 3
+		ang Is i * 360 / 600
+		px Is 20 + i
+		py Is 340 - Cos(ang) * 110
+		GoTo(px, py)
+		PenDown()
+	PenUp()
+
+	SetTextSize(11)
+	SetColor("#868e96")
+	TextAt(20, 462, "Sin=0 在 0°/180°/360°　Cos 最高在 0°/360°、最低在 180°")
+
+	Print nxtl, "曲线画完了，切到「绘图」页看看", nxtl
+End[Main]

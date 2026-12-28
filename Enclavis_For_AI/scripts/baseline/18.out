@@ -1,0 +1,24 @@
+steps=96
+---
+==== Enclavis 全功能示例 ====
+Pi=3.14159  PassLine=60
+字面量：[math=88.5, eng=74, art=95.5]  长度=3
+scores[0]=88.5  scores.art=95.5
+网格 seat[1][2]=5  行数=3  列数=3
+班级：一班（2 个字）
+请逐个输入分数，负数结束：
+  88 分 → 等级 B
+  95 分 → 等级 A
+平均分=91.50
+及格 2 / 2，及格率 100.0%
+整除 Div(7,2)=3  取余 Mod(7,2)=1
+Round(2.345,2)=2.35  Roundup(2.341,2)=2.35  Rounddown(2.349,2)=2.34
+Cut<str>("Enclavis",1,2)=En
+Cut<int>(1234,1,2)=12
+掷骰子 Rand(1,6,0)=5
+递归 fact(5)=120
+字符 V 是 V？TRUE
+Def: <int> <real> <str> <bool> <char> <array>
+文件读回：class=一班
+再来一次？输入 Y 继续，N 结束：
+结束，report.txt 里留了最后一次的班级名。

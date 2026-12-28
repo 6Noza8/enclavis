@@ -1,0 +1,59 @@
+// ==========================================
+// Engraphics 示例：五角星 + 螺旋 + 正方形
+// 运行结束后切到「绘图」页看画面
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]   // 把 Engraphics 装进 [Main]
+
+	Claim i, n, hue
+		Type <int>
+	Claim side, step, ang
+		Type <real>
+
+	Print "画布 ", CanvasW(), " × ", CanvasH(), nxtl
+
+	Clear()
+	Home()
+	SetWidth(3)
+	SetColor("#e03131")
+	n Is 5
+	side Is 140
+	For i Is 0 To n - 1 By 1
+		Forward(side)
+		Right(144)
+	Print "五角星完成，海龟方向 ", Angle(), " 度", nxtl
+
+	// 螺旋：边长递增、缓慢转向
+	PenUp()
+	GoTo(60, 430)
+	PenDown()
+	SetColor("#1971c2")
+	SetWidth(1.5)
+	step Is 8
+	For i Is 0 To 40 By 1
+		Forward(step)
+		Right(59)
+		step Is step + 4
+
+	// 正方形，抬笔移动不留下连线
+	PenUp()
+	GoTo(520, 60)
+	PenDown()
+	SetColor("#2f9e44")
+	SetWidth(4)
+	For i Is 0 To 3 By 1
+		Forward(90)
+		Right(90)
+
+	// 点缀
+	PenUp()
+	GoTo(470, 420)
+	SetColor("#f08c00")
+	Dot(6)
+	GoTo(500, 400)
+	Dot(9)
+
+	Print "绘制结束", nxtl
+End[Main]

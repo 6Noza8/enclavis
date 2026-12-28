@@ -1,0 +1,8 @@
+// xcheck: reject
+// v2.4.2（H3）：Fact / Factorial 的负数参数必须报「Fact 只接受非负整数」，
+// Java / C# 运行时此前静默返回 1
+Start[Main]
+	Load #Enmaths To [Main]
+	Print Fact(-1), nxtl
+	Print Factorial(-1), nxtl
+End[Main]

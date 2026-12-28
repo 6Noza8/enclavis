@@ -1,0 +1,15 @@
+// v2.4.0 验收 2.6：函数作用域 ⇒ 分支没走到时，Claim 出来的变量读默认值（五端一致）
+Start[Main]
+	If FALSE
+		Claim hidden
+			Type <int>
+		hidden Is 42
+	Else
+		Print "走了 Else", nxtl
+	Print "hidden=", hidden, nxtl
+	If TRUE
+		Claim seen
+			Type <int>
+		seen Is 7
+	Print "seen=", seen, nxtl
+End[Main]

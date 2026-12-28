@@ -1,0 +1,9 @@
+steps=21
+---
+a+b=22  a-b=12  a*b=85
+整除 Div=3  取余 Mod=2
+x/y=8.75  2^10=1024
+比较：a>b TRUE  a=b FALSE  a<>b TRUE
+逻辑：ok=TRUE  Not ok=FALSE
+Len(s)=3  字符=Z
+flag 为 false，走 Else

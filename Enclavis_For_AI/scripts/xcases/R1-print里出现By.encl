@@ -1,0 +1,6 @@
+// 现象：字符串里只要出现「空格 + By + 空格」就整行语法错误
+// 期望：Hoist By Their Own Petard
+// 实际：[语法错误] Print 的字体写法是：Print 内容, nxtl By 字体变量
+Start[Main]
+	Print "Hoist By Their Own Petard", nxtl
+End[Main]

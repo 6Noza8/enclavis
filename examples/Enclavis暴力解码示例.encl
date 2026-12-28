@@ -1,0 +1,41 @@
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engames To [Main]
+
+	Claim text
+		Type <str>
+	Claim cands
+		Type <str>
+	Claim temp
+		Type <str>
+	Claim ch
+		Type <str>
+	Claim probe
+		Type <str>
+	Claim ok
+		Type <bool>
+	Claim k, i
+		Type <int>
+
+	text Is "Helll World"
+	cands Is " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?;:-_'()[]{}/|<>+*=@#$%^&~`"
+
+	temp Is ""
+	For k Is 0 To Len(text) - 1 By 1
+		ch Is Cut<str>(text, k + 1, 1)
+		ok Is FALSE
+		For i Is 0 To Len(cands) - 1 By 1
+			probe Is temp & Cut<str>(cands, i + 1, 1)
+			Sleep(10)
+			Print probe, nxtl
+			If Cut<str>(cands, i + 1, 1) = ch
+				temp Is temp & ch
+				ok Is TRUE
+				Break
+		If ok = FALSE
+			temp Is temp & ch
+
+	For i Is 1 To 49 By 1
+		Print text, nxtl
+End[Main]

@@ -1,0 +1,17 @@
+// Lead 复验补充：未执行分支里的 Claim，各种类型默认值应一致
+Start[Main]
+	If FALSE
+		Claim s
+			Type <str>
+		Claim b
+			Type <bool>
+		Claim a
+			Type <array>
+		Claim r
+			Type <real>
+		s Is "x"
+		b Is TRUE
+		a Is [1, 2]
+		r Is 2.5
+	Print "s=[", s, "] b=", b, " a=", a, " r=", r, nxtl
+End[Main]

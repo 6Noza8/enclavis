@@ -1,0 +1,4 @@
+Start[Main]
+	For i Is 0 To 2 By 1
+		Print i, nxtl
+End[Main]

@@ -1,0 +1,63 @@
+// ==========================================
+// Engraphics · 文字：Text / TextAt / 对齐 / 字号 / 形状内文字
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+
+	Clear()
+	PenUp()
+
+	SetColor("#212529")
+	SetTextSize(30)
+	TextAt(40, 70, "Enclavis Graphics")
+
+	SetTextSize(16)
+	SetColor("#868e96")
+	TextAt(42, 100, "文字也能画在画布上，颜色/字号沿用当前画笔")
+
+	// 三条对齐参考线
+	SetColor("#dee2e6")
+	SetWidth(1)
+	GoTo(320, 130)
+	PenDown()
+	Forward(220)
+	PenUp()
+
+	SetTextAlign("center")
+	SetTextSize(22)
+	SetColor("#e8590c")
+	TextAt(320, 190, "center 对齐")
+	SetTextAlign("right")
+	SetColor("#2f9e44")
+	TextAt(540, 230, "right 对齐")
+	SetTextAlign("left")
+
+	// 形状里也能带文字：缩放旋转后文字位置和字号一起变
+	PenUp()
+	GoTo(80, 300)
+	Claim tag
+		Type <closedshape>
+		SetColor("#1971c2")
+		SetWidth(2)
+		For i Is 0 To 3 By 1
+			Forward(150)
+			Right(90)
+		SetColor("#ffffff")
+		SetTextSize(16)
+		TextAt(100, 345, "TAG")
+	ChangeColor(tag, "#1971c2")
+	Fill(tag)
+
+	Claim small
+		Type <closedshape>
+	small Is tag
+	Scale(small, 0.6)
+	Rotate(small, 18)
+	Move(small, 250, 40)
+	ChangeColor(small, "#f08c00")
+	Fill(small)
+
+	Print "TextWidth(\"abc\")=", TextWidth("abc"), "  TextSize=", TextSize(), nxtl
+End[Main]

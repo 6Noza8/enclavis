@@ -1,0 +1,9 @@
+// X30（v2.4.4 / E3）：Num(字面量) 在 C++ 不得与 num_(const Value&) 二义
+Start[Main]
+	Print "n1=", Num("42"), nxtl
+	Print "n2=", Num("3.5"), nxtl
+	Claim s
+		Type <str>
+	s Is "7"
+	Print "n3=", Num(s), nxtl
+End[Main]

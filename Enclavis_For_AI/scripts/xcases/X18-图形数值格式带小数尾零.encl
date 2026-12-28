@@ -1,0 +1,10 @@
+// X18：图形查询值（Angle / PosX / PosY / CanvasW / CanvasH）与 JS 同格式：整数不带 .0
+// 说明：图形接口只有 JS 目标有真实现，故只比 js
+// xcheck: js
+Start[Main]
+	Load #Engraphics To [Main]
+	Right(90)
+	Print "angle=", Angle(), nxtl
+	Print "pos=", PosX(), ",", PosY(), nxtl
+	Print "canvas=", CanvasW(), "x", CanvasH(), nxtl
+End[Main]

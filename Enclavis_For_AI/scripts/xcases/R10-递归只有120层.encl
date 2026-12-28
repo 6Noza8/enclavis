@@ -1,0 +1,13 @@
+// 现象：递归深度硬编码 120 层，且任何文档都没写；撞上才知道
+// 期望：要么提高（几千层）、要么写进硬规则并给可调上限
+// 实际：运行错误：调用层数过深（递归超过 120 层）
+Start[Main]
+	Claim f
+		Type <func>
+		Structure (n <int>)
+		Returntype <int>
+		If n <= 0
+			Return 0
+		Return 1 + f(n - 1)
+	Print f(200), nxtl
+End[Main]

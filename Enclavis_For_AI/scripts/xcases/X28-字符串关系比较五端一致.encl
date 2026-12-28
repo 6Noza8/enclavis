@@ -1,0 +1,7 @@
+// X28（v2.4.4 / E1）：C++ / Java / C# 的原生字符串没有 < > <= >=，必须走运行时 acmp 做词法比较
+Start[Main]
+	Print "cmp1=", "abc" < "abd", nxtl
+	Print "cmp2=", "abc" > "abd", nxtl
+	Print "cmp3=", "abc" <= "abc", nxtl
+	Print "cmp4=", "b" >= "a", nxtl
+End[Main]

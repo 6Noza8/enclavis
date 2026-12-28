@@ -1,0 +1,15 @@
+// X31（v2.4.4 / E4）：函数内 Claim 的数组要按 rt::Arr 提升，否则 C++ 的 Value/Arr 不匹配
+Start[Main]
+	Claim mk2
+		Type <func>
+		Structure (n <int>)
+		Returntype <array>
+		Claim res
+			Type <array>
+		res Is [n, n + 1]
+		Return res
+	Claim r
+		Type <array>
+	r Is mk2(5)
+	Print "r=", r[0], ",", r[1], " len=", Len(r), nxtl
+End[Main]

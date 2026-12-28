@@ -1,0 +1,6 @@
+steps=24
+---
+♪ 小星星
+按 120 BPM 的拍子来一遍（时长按拍算）
+Tempo=120  Beat(1)=0.5  Beat(4)=2
+播放完毕（默认音色 triangle，之后切 sine）

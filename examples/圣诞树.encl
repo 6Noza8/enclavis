@@ -1,0 +1,153 @@
+Start[Main]
+	Load #Engraphics To [Main]
+	Load #Enmaths To [Main]
+	Clear()
+
+	// 1. 雪地
+	Claim snow
+		Type <closedshape>
+		SetColor("#e8f3ff")
+		GoTo(0, 424)
+		PenDown()
+		GoTo(640, 424)
+		GoTo(640, 480)
+		GoTo(0, 480)
+		GoTo(0, 424)
+		PenUp()
+	Fill(snow)
+
+	// 2. 树干
+	Claim trunk
+		Type <closedshape>
+		SetColor("#6b4226")
+		GoTo(300, 380)
+		PenDown()
+		GoTo(340, 380)
+		GoTo(340, 436)
+		GoTo(300, 436)
+		GoTo(300, 380)
+		PenUp()
+	Fill(trunk)
+
+	// 3. 三层树冠：先大后小，深绿在下、亮绿在上
+	Claim t3
+		Type <closedshape>
+		SetColor("#0f5c3f")
+		GoTo(196, 392)
+		PenDown()
+		GoTo(444, 392)
+		GoTo(320, 236)
+		GoTo(196, 392)
+		PenUp()
+	Fill(t3)
+
+	Claim t2
+		Type <closedshape>
+		SetColor("#177a52")
+		GoTo(230, 286)
+		PenDown()
+		GoTo(410, 286)
+		GoTo(320, 150)
+		GoTo(230, 286)
+		PenUp()
+	Fill(t2)
+
+	Claim t1
+		Type <closedshape>
+		SetColor("#219a67")
+		GoTo(256, 182)
+		PenDown()
+		GoTo(384, 182)
+		GoTo(320, 70)
+		GoTo(256, 182)
+		PenUp()
+	Fill(t1)
+
+	// 4. 树顶五角星：外半径 24 / 内半径 10，角度用度数
+	Claim star
+		Type <closedshape>
+		SetColor("#ffd23f")
+		GoTo(320 + 24 * Cos(-90), 52 + 24 * Sin(-90))
+		PenDown()
+		For i Is 0 Til 5 By 1
+			GoTo(320 + 24 * Cos(-90 + 72 * i), 52 + 24 * Sin(-90 + 72 * i))
+			GoTo(320 + 10 * Cos(-54 + 72 * i), 52 + 10 * Sin(-54 + 72 * i))
+		GoTo(320 + 24 * Cos(-90), 52 + 24 * Sin(-90))
+		PenUp()
+	Fill(star)
+
+	// 5. 挂饰：红 / 金 / 蓝 三色实心圆
+	Claim red1
+		Type <closedshape>
+		SetColor("#e63946")
+		PenUp()
+		GoTo(262, 348)
+		Circle(8)
+	Fill(red1)
+
+	Claim red2
+		Type <closedshape>
+		SetColor("#e63946")
+		PenUp()
+		GoTo(372, 254)
+		Circle(7)
+	Fill(red2)
+
+	Claim gold1
+		Type <closedshape>
+		SetColor("#ffb703")
+		PenUp()
+		GoTo(372, 344)
+		Circle(8)
+	Fill(gold1)
+
+	Claim gold2
+		Type <closedshape>
+		SetColor("#ffb703")
+		PenUp()
+		GoTo(268, 246)
+		Circle(7)
+	Fill(gold2)
+
+	Claim blue1
+		Type <closedshape>
+		SetColor("#4895ef")
+		PenUp()
+		GoTo(320, 306)
+		Circle(8)
+	Fill(blue1)
+
+	Claim blue2
+		Type <closedshape>
+		SetColor("#4895ef")
+		PenUp()
+		GoTo(300, 164)
+		Circle(6)
+	Fill(blue2)
+
+	// 6. 雪花点点（白色小圆）
+	Claim snowflake
+		Type <closedshape>
+		SetColor("#ffffff")
+		PenUp()
+		GoTo(228, 300)
+		Circle(3)
+		GoTo(408, 318)
+		Circle(3)
+		GoTo(334, 214)
+		Circle(3)
+		GoTo(286, 380)
+		Circle(3)
+		GoTo(410, 384)
+		Circle(3)
+	Fill(snowflake)
+
+	// 7. 祝福文字（文字写在 Claim 块外，直接落画布）
+	SetColor("#c0392b")
+	SetTextSize(22)
+	SetTextAlign("center")
+	TextAt(320, 458, "圣诞快乐")
+	PenUp()
+	GoTo(680, 520)
+	Print "圣诞树画好了：三层树冠 6 个挂饰 5 片雪花 1 颗星", nxtl
+End[Main]

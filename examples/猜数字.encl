@@ -1,0 +1,48 @@
+// Enclavis · 猜数字游戏
+// 运行到 Enter 会逐条询问，按提示输入即可
+Buildenvironment[Main]
+
+Start[Main]
+	Const Max Is 100
+	Claim secret, guess, tries
+		Type <int>
+	Claim win, stop
+		Type <bool>
+	Claim again
+		Type <str>
+
+	Print "=== 猜数字（1 ~ ", Max, "）===", nxtl
+	stop Is FALSE
+
+	Repeat
+		secret Is Rand(1, Max, 0)   // 每局换一个新答案
+		tries Is 0
+		win Is FALSE
+		Print "我已经想好一个 1 到 ", Max, " 之间的整数。", nxtl
+
+		While win = FALSE
+			Print "第 ", tries + 1, " 次猜，请输入：", nxtl
+			Enter guess
+			tries Is tries + 1
+			If guess = secret
+				win Is TRUE
+				Print "✔ 猜对了！你用了 ", tries, " 次。", nxtl
+			Else
+				If guess < secret
+					Print "↑ 小了", nxtl
+				Else
+					Print "↓ 大了", nxtl
+				If tries = 5
+					If Mod(secret, 2) = 0
+						Print "（偷偷告诉你：它是偶数）", nxtl
+					Else
+						Print "（偷偷告诉你：它是奇数）", nxtl
+
+		Print "再来一局？输入 Y 继续，N 结束：", nxtl
+		Enter again
+		If again = "N" or again = "n"
+			stop Is TRUE
+	Until stop = TRUE
+
+	Print "游戏结束，再见！", nxtl
+End[Main]

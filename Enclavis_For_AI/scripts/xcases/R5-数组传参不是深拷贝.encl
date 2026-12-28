@@ -1,0 +1,15 @@
+// 现象：文档写「传参是深拷贝」，转译目标是引用传递
+// 期望：99 原数组=[1]
+// 实际：解释器对；JS/Python 原数组=[99]；C++ 编译失败（rt::Value 不能转 double）
+Start[Main]
+	Claim f
+		Type <func>
+		Structure (x <array>)
+		Returntype <int>
+		x[0] Is 99
+		Return x[0]
+	Claim a
+		Type <array>
+	a Is [1]
+	Print f(a), " 原数组=", a, nxtl
+End[Main]

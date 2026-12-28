@@ -1,0 +1,244 @@
+// ==========================================
+// Enclavis Piano · 用 Engraphics 画一架能弹的钢琴
+// 白键 = 数字 1~7，黑键 = QWERTY 行的 q w e r t
+// 音色 sine，音量用滑块调，Esc 退出
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+	Load #Engames To [Main]
+	Load #Enmusic To [Main]
+
+	Clear()
+
+	// ---------- 两把钥匙模板：白键 80×300，黑键 48×190，都从 (0,0) 起画 ----------
+	PenUp()
+	GoTo(0, 0)
+	Claim W
+		Type <closedshape>
+		SetWidth(1)
+		PenDown()
+		Forward(80)
+		Right(90)
+		Forward(300)
+		Right(90)
+		Forward(80)
+		Right(90)
+		Forward(300)
+		Right(90)
+
+	PenUp()
+	GoTo(0, 0)
+	Claim B
+		Type <closedshape>
+		SetWidth(1)
+		PenDown()
+		Forward(48)
+		Right(90)
+		Forward(190)
+		Right(90)
+		Forward(48)
+		Right(90)
+		Forward(190)
+		Right(90)
+
+
+	// 3×300 的细条：白键分隔线 / 外框竖线
+	PenUp()
+	GoTo(0, 0)
+	Claim SEP
+		Type <closedshape>
+		SetWidth(1)
+		PenDown()
+		Forward(3)
+		Right(90)
+		Forward(300)
+		Right(90)
+		Forward(3)
+		Right(90)
+		Forward(300)
+		Right(90)
+
+	// 560×3 的细条：外框横线
+	PenUp()
+	GoTo(0, 0)
+	Claim BAR
+		Type <closedshape>
+		SetWidth(1)
+		PenDown()
+		Forward(560)
+		Right(90)
+		Forward(3)
+		Right(90)
+		Forward(560)
+		Right(90)
+		Forward(3)
+		Right(90)
+
+	// 平移到目标位置 → 换色 → 填充 → 平移回来（形状按引用传，必须还原，否则会越描越偏）
+	Claim paint
+		Type <func>
+		Structure (s <closedshape>, x <real>, y <real>, c <str>)
+		Move(s, x, y)
+		ChangeColor(s, c)
+		Fill(s)
+		Move(s, 0 - x, 0 - y)
+
+	// ---------- 键位表 ----------
+	Claim i, j
+		Type <int>
+
+	Claim lab
+		Type <array>
+		Structure (<str>:0;11)
+	lab[0] Is "1"
+	lab[1] Is "2"
+	lab[2] Is "3"
+	lab[3] Is "4"
+	lab[4] Is "5"
+	lab[5] Is "6"
+	lab[6] Is "7"
+	lab[7] Is "q"
+	lab[8] Is "w"
+	lab[9] Is "e"
+	lab[10] Is "r"
+	lab[11] Is "t"
+
+	Claim nm
+		Type <array>
+		Structure (<str>:0;11)
+	nm[0] Is "C4"
+	nm[1] Is "D4"
+	nm[2] Is "E4"
+	nm[3] Is "F4"
+	nm[4] Is "G4"
+	nm[5] Is "A4"
+	nm[6] Is "B4"
+	nm[7] Is "C#4"
+	nm[8] Is "D#4"
+	nm[9] Is "F#4"
+	nm[10] Is "G#4"
+	nm[11] Is "A#4"
+
+	Claim freq
+		Type <array>
+		Structure (<real>:0;11)
+	freq[0] Is 261.63
+	freq[1] Is 293.66
+	freq[2] Is 329.63
+	freq[3] Is 349.23
+	freq[4] Is 392.00
+	freq[5] Is 440.00
+	freq[6] Is 493.88
+	freq[7] Is 277.18
+	freq[8] Is 311.13
+	freq[9] Is 369.99
+	freq[10] Is 415.30
+	freq[11] Is 466.16
+
+	// 黑键左上角 x（落在白键缝里：C/D、D/E、F/G、G/A、A/B）
+	Claim bx
+		Type <array>
+		Structure (<real>:0;4)
+	bx[0] Is 96
+	bx[1] Is 176
+	bx[2] Is 336
+	bx[3] Is 416
+	bx[4] Is 496
+
+	// 每个键最近一次按下的时间，用来做“按下就亮一下”
+	Claim hot
+		Type <array>
+		Structure (<real>:0;11)
+	For i Is 0 To 11 By 1
+		hot[i] Is -9999
+
+	Claim vol
+		Type <real>
+	Claim note
+		Type <str>
+	Claim down
+		Type <bool>
+
+	vol Is 60
+	note Is "—"
+
+	// sine 正弦波 + 音量滑块（画布底部）
+	SetWave("sine")
+	Slider("vol", 40, 418, 220, 0, 100, 60)
+
+	Repeat
+		vol Is SliderValue("vol")
+		SetVolume(vol / 100)
+
+		// ---------- 按键 → 发声 ----------
+		down Is FALSE
+		For i Is 0 To 11 By 1
+			If KeyHit(lab[i])
+				hot[i] Is Now()
+				Tone(freq[i], 0.35)
+				note Is nm[i] & " · " & lab[i]
+				down Is TRUE
+		If Key("-") or Key(",")
+			SliderSet("vol", Clamp(vol - 5, 0, 100))
+		If Key("=") or Key(".")
+			SliderSet("vol", Clamp(vol + 5, 0, 100))
+
+		// ---------- 画 ----------
+		Clear()
+		PenUp()
+		SetTextAlign("left")
+		SetTextSize(26)
+		SetColor("#212529")
+		TextAt(40, 46, "Enclavis Piano")
+		SetTextSize(13)
+		SetColor("#868e96")
+		TextAt(40, 70, "白键 1~7　黑键 q w e r t　正弦波　Esc 退出")
+
+		SetTextAlign("right")
+		SetTextSize(16)
+		SetColor("#1c7ed6")
+		TextAt(600, 46, "音名 " & note)
+		SetTextSize(12)
+		SetColor("#868e96")
+		TextAt(600, 70, "音量 " & Round(vol, 0) & "%　（− / = 也能调）")
+
+		// 白键
+		For i Is 0 To 6 By 1
+			If Key(lab[i]) or Now() - hot[i] < 160
+				paint(W, 40 + i * 80, 92, "#ffe066")
+			Else
+				paint(W, 40 + i * 80, 92, "#ffffff")
+
+		// 白键分隔线与外框
+		For i Is 1 To 6 By 1
+			paint(SEP, 40 + i * 80 - 1, 92, "#ced4da")
+		paint(SEP, 40, 92, "#adb5bd")
+		paint(SEP, 597, 92, "#adb5bd")
+		paint(BAR, 40, 92, "#adb5bd")
+		paint(BAR, 40, 390, "#adb5bd")
+
+		// 黑键（盖在分隔线之上）
+		For j Is 0 To 4 By 1
+			If Key(lab[7 + j]) or Now() - hot[7 + j] < 160
+				paint(B, bx[j], 92, "#ff922b")
+			Else
+				paint(B, bx[j], 92, "#212529")
+
+		// 键位标签
+		SetTextAlign("center")
+		SetTextSize(15)
+		SetColor("#495057")
+		For i Is 0 To 6 By 1
+			TextAt(80 + i * 80, 376, lab[i])
+		SetTextSize(12)
+		SetColor("#f1f3f5")
+		For j Is 0 To 4 By 1
+			TextAt(bx[j] + 24, 262, lab[7 + j])
+
+		Frames(1)
+	Until Key("Escape")
+
+	Print "琴盖合上了，再见", nxtl
+End[Main]

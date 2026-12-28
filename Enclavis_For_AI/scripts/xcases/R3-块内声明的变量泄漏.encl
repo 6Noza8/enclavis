@@ -1,0 +1,10 @@
+// 现象：If 块里 Claim 的变量，块外可读；转译成 JS 后变 let 块作用域，直接 ReferenceError
+// 期望：要么块外报「未声明」，要么块外读出 42（两种都行，但两个实现必须一致）
+// 实际：解释器 42；JS 目标 ReferenceError: z is not defined
+Start[Main]
+	If TRUE
+		Claim z
+			Type <int>
+		z Is 42
+	Print z, nxtl
+End[Main]

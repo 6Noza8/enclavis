@@ -1,0 +1,52 @@
+// ==========================================
+// Enfonts · 用 .ttf 字体输出文字
+// 运行前：把 example.ttf 拖进窗口，或用工具栏「Ⓣ 载入字体」选它
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+	Load #Enfonts To [Main]
+
+	Print "已载入字体："
+	If HasFont("example.ttf")
+		Print Fonts(), nxtl
+	Else
+		Print "（没有）—— 先把 example.ttf 拖进窗口再运行", nxtl
+
+	// 声明一个 <font> 变量并绑定字体文件
+	Claim title
+		Type <font>
+	Import [example.ttf] To title
+
+	// 输出面板里按该字体渲染
+	Print "Print 这行用的是 example.ttf", nxtl By title
+	Print "这行用默认字体做对比", nxtl
+
+	// 画布文字也能用
+	PenUp()
+	SetColor("#212529")
+	SetFont(title)
+	SetTextSize(34)
+	TextAt(30, 80, "画布文字 · example.ttf")
+	ResetFont()
+	SetTextSize(34)
+	TextAt(30, 130, "画布文字 · 默认字体")
+
+	// 粗体 / 斜体：返回带样式的字体副本，原变量不变
+	Claim boldTitle
+		Type <font>
+	boldTitle Is Bold(title)
+	Claim italicTitle
+		Type <font>
+	italicTitle Is Italic(title)
+	Print "粗体输出 bold", nxtl By boldTitle
+	Print "斜体输出 italic", nxtl By italicTitle
+
+	SetFontStyle("bold italic")
+	TextAt(30, 190, "画布：粗 + 斜")
+	SetFontStyle("normal")
+	TextAt(30, 240, "画布：回到常规")
+
+	Print "Def=", Def(title), "  Family=", FontFamilyOf(title), "  样式=", FontStyleOf(), nxtl
+End[Main]

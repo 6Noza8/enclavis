@@ -1,0 +1,1577 @@
+{
+ "meta": {
+  "version": "2.4.3",
+  "step_limit": 1200000,
+  "loadable_libraries": [
+   "#Enfile",
+   "#Enfonts",
+   "#Engames",
+   "#Engraphics",
+   "#Enmaths",
+   "#Enmusic"
+  ]
+ },
+ "libraries": {
+  "Engraphics": [
+   "Angle",
+   "Back",
+   "CanvasH",
+   "CanvasW",
+   "ChangeColor",
+   "ChangeWidth",
+   "Circle",
+   "Clear",
+   "Dot",
+   "Draw",
+   "Empty",
+   "Fill",
+   "FontFamily",
+   "FontStyleOf",
+   "Forward",
+   "GoTo",
+   "Hole",
+   "Home",
+   "Intersect",
+   "Left",
+   "Move",
+   "PenDown",
+   "PenUp",
+   "PosX",
+   "PosY",
+   "ResetFont",
+   "Right",
+   "Rotate",
+   "Scale",
+   "SetColor",
+   "SetFont",
+   "SetFontStyle",
+   "SetTextAlign",
+   "SetTextSize",
+   "SetWidth",
+   "Text",
+   "TextAt",
+   "TextSize",
+   "TextWidth",
+   "Union"
+  ],
+  "Engames": [
+   "AnyKey",
+   "Ask",
+   "AskText",
+   "Button",
+   "ButtonClicked",
+   "ButtonHeld",
+   "Clamp",
+   "Dist",
+   "Frames",
+   "Hit",
+   "Hud",
+   "HudClear",
+   "HudColor",
+   "Key",
+   "KeyHit",
+   "Knob",
+   "KnobSet",
+   "KnobValue",
+   "LastKey",
+   "Lerp",
+   "MouseDown",
+   "MouseX",
+   "MouseY",
+   "Now",
+   "RandInt",
+   "Scoreboard",
+   "ScoreboardClear",
+   "Sign",
+   "Sleep",
+   "Slider",
+   "SliderSet",
+   "SliderValue",
+   "WidgetClear",
+   "WidgetSet",
+   "WidgetValue"
+  ],
+  "Enmusic": [
+   "Beat",
+   "Chord",
+   "Melody",
+   "Note",
+   "Rest",
+   "SetTempo",
+   "SetVolume",
+   "SetWave",
+   "StopAll",
+   "Tempo",
+   "Tone"
+  ],
+  "Enfonts": [
+   "Bold",
+   "FontFamilyOf",
+   "FontStyle",
+   "Fonts",
+   "HasFont",
+   "IsBold",
+   "IsItalic",
+   "Italic"
+  ],
+  "Enfile": [
+   "Drives",
+   "EnDrive",
+   "Exists",
+   "FileCount",
+   "Folders",
+   "IsFolder",
+   "List",
+   "Size"
+  ],
+  "Enmaths": [
+   "Abs",
+   "ArcCos",
+   "ArcSin",
+   "ArcTan",
+   "ArcTan2",
+   "Ceil",
+   "Comb",
+   "Cos",
+   "CosR",
+   "Cosh",
+   "Cot",
+   "Coth",
+   "Csc",
+   "Deg",
+   "E",
+   "Exp",
+   "Fact",
+   "Factorial",
+   "Floor",
+   "Gcd",
+   "Hypot",
+   "Lcm",
+   "Ln",
+   "Log",
+   "Log2",
+   "Max",
+   "Min",
+   "Perm",
+   "Pi",
+   "Pow",
+   "Rad",
+   "Root",
+   "Sec",
+   "Sin",
+   "SinR",
+   "Sinh",
+   "Sqrt",
+   "Tan",
+   "TanR",
+   "Tanh",
+   "Tau",
+   "Trunc"
+  ]
+ },
+ "functions": [
+  {
+   "name": "Forward",
+   "params": [
+    {
+     "name": "d",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "params": [
+    {
+     "name": "d",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Right",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Left",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "GoTo",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "PenUp",
+   "params": []
+  },
+  {
+   "name": "PenDown",
+   "params": []
+  },
+  {
+   "name": "SetColor",
+   "params": [
+    {
+     "name": "c",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "SetWidth",
+   "params": [
+    {
+     "name": "w",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Dot",
+   "params": [
+    {
+     "name": "r",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Home",
+   "params": []
+  },
+  {
+   "name": "Clear",
+   "params": []
+  },
+  {
+   "name": "CanvasW",
+   "params": []
+  },
+  {
+   "name": "CanvasH",
+   "params": []
+  },
+  {
+   "name": "Angle",
+   "params": []
+  },
+  {
+   "name": "PosX",
+   "params": []
+  },
+  {
+   "name": "PosY",
+   "params": []
+  },
+  {
+   "name": "Circle",
+   "params": [
+    {
+     "name": "r",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Fill",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Draw",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "ChangeColor",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    },
+    {
+     "name": "c",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "ChangeWidth",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    },
+    {
+     "name": "w",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Move",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    },
+    {
+     "name": "dx",
+     "type": "real"
+    },
+    {
+     "name": "dy",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Scale",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    },
+    {
+     "name": "k",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Rotate",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    },
+    {
+     "name": "deg",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Union",
+   "params": [
+    {
+     "name": "a",
+     "type": "closedshape"
+    },
+    {
+     "name": "b",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Intersect",
+   "params": [
+    {
+     "name": "a",
+     "type": "closedshape"
+    },
+    {
+     "name": "b",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Hole",
+   "params": [
+    {
+     "name": "a",
+     "type": "closedshape"
+    },
+    {
+     "name": "b",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Empty",
+   "params": [
+    {
+     "name": "s",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Text",
+   "params": [
+    {
+     "name": "s",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "TextAt",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "s",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "SetTextSize",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "SetTextAlign",
+   "params": [
+    {
+     "name": "a",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "SetFont",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "ResetFont",
+   "params": []
+  },
+  {
+   "name": "SetFontStyle",
+   "params": [
+    {
+     "name": "style",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "FontStyleOf",
+   "params": []
+  },
+  {
+   "name": "FontFamily",
+   "params": []
+  },
+  {
+   "name": "TextSize",
+   "params": []
+  },
+  {
+   "name": "TextWidth",
+   "params": [
+    {
+     "name": "s",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Key",
+   "params": [
+    {
+     "name": "k",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "KeyHit",
+   "params": [
+    {
+     "name": "k",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "AnyKey",
+   "params": []
+  },
+  {
+   "name": "LastKey",
+   "params": []
+  },
+  {
+   "name": "MouseX",
+   "params": []
+  },
+  {
+   "name": "MouseY",
+   "params": []
+  },
+  {
+   "name": "MouseDown",
+   "params": []
+  },
+  {
+   "name": "Now",
+   "params": []
+  },
+  {
+   "name": "Frames",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Sleep",
+   "params": [
+    {
+     "name": "ms",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Hit",
+   "params": [
+    {
+     "name": "a",
+     "type": "closedshape"
+    },
+    {
+     "name": "b",
+     "type": "closedshape"
+    }
+   ]
+  },
+  {
+   "name": "Dist",
+   "params": [
+    {
+     "name": "x1",
+     "type": "real"
+    },
+    {
+     "name": "y1",
+     "type": "real"
+    },
+    {
+     "name": "x2",
+     "type": "real"
+    },
+    {
+     "name": "y2",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Clamp",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "lo",
+     "type": "real"
+    },
+    {
+     "name": "hi",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Lerp",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    },
+    {
+     "name": "t",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Sign",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Slider",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "w",
+     "type": "real"
+    },
+    {
+     "name": "min",
+     "type": "real"
+    },
+    {
+     "name": "max",
+     "type": "real"
+    },
+    {
+     "name": "value",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Knob",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "r",
+     "type": "real"
+    },
+    {
+     "name": "min",
+     "type": "real"
+    },
+    {
+     "name": "max",
+     "type": "real"
+    },
+    {
+     "name": "value",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Button",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "w",
+     "type": "real"
+    },
+    {
+     "name": "h",
+     "type": "real"
+    },
+    {
+     "name": "label",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "SliderValue",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "SliderSet",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "KnobValue",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "KnobSet",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "ButtonClicked",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "ButtonHeld",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "WidgetValue",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "WidgetSet",
+   "params": [
+    {
+     "name": "id",
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "WidgetClear",
+   "params": []
+  },
+  {
+   "name": "Ask",
+   "params": [
+    {
+     "name": "prompt",
+     "type": "str"
+    },
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "AskText",
+   "params": [
+    {
+     "name": "prompt",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Scoreboard",
+   "params": [
+    {
+     "name": "label",
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "type": "any"
+    }
+   ]
+  },
+  {
+   "name": "Hud",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    },
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "text",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "ScoreboardClear",
+   "params": []
+  },
+  {
+   "name": "HudColor",
+   "params": [
+    {
+     "name": "c",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "HudClear",
+   "params": []
+  },
+  {
+   "name": "RandInt",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Note",
+   "params": [
+    {
+     "name": "n",
+     "type": "str"
+    },
+    {
+     "name": "dur",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Tone",
+   "params": [
+    {
+     "name": "freq",
+     "type": "real"
+    },
+    {
+     "name": "dur",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Chord",
+   "params": [
+    {
+     "name": "notes",
+     "type": "str"
+    },
+    {
+     "name": "dur",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Melody",
+   "params": [
+    {
+     "name": "notes",
+     "type": "str"
+    },
+    {
+     "name": "dur",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Rest",
+   "params": [
+    {
+     "name": "dur",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "SetVolume",
+   "params": [
+    {
+     "name": "v",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "SetTempo",
+   "params": [
+    {
+     "name": "bpm",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Tempo",
+   "params": []
+  },
+  {
+   "name": "Beat",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "SetWave",
+   "params": [
+    {
+     "name": "w",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "StopAll",
+   "params": []
+  },
+  {
+   "name": "Fonts",
+   "params": []
+  },
+  {
+   "name": "HasFont",
+   "params": [
+    {
+     "name": "name",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Bold",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "Italic",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "FontStyle",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    },
+    {
+     "name": "style",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "IsBold",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "IsItalic",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "FontFamilyOf",
+   "params": [
+    {
+     "name": "f",
+     "type": "font"
+    }
+   ]
+  },
+  {
+   "name": "Drives",
+   "params": []
+  },
+  {
+   "name": "EnDrive",
+   "params": []
+  },
+  {
+   "name": "List",
+   "params": [
+    {
+     "name": "path",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Folders",
+   "params": [
+    {
+     "name": "path",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Exists",
+   "params": [
+    {
+     "name": "path",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "IsFolder",
+   "params": [
+    {
+     "name": "path",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "Size",
+   "params": [
+    {
+     "name": "path",
+     "type": "str"
+    }
+   ]
+  },
+  {
+   "name": "FileCount",
+   "params": []
+  },
+  {
+   "name": "Sin",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Cos",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Tan",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Cot",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Sec",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Csc",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "SinR",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "CosR",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "TanR",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "ArcSin",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "ArcCos",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "ArcTan",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "ArcTan2",
+   "params": [
+    {
+     "name": "y",
+     "type": "real"
+    },
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Rad",
+   "params": [
+    {
+     "name": "deg",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Deg",
+   "params": [
+    {
+     "name": "rad",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Sinh",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Cosh",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Tanh",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Coth",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Log",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Ln",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Log2",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Exp",
+   "params": [
+    {
+     "name": "x",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Pow",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Root",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Sqrt",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Fact",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Perm",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    },
+    {
+     "name": "k",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Comb",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    },
+    {
+     "name": "k",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Pi",
+   "params": []
+  },
+  {
+   "name": "E",
+   "params": []
+  },
+  {
+   "name": "Tau",
+   "params": []
+  },
+  {
+   "name": "Abs",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Floor",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Ceil",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Trunc",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Min",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Max",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Gcd",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Lcm",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Hypot",
+   "params": [
+    {
+     "name": "a",
+     "type": "real"
+    },
+    {
+     "name": "b",
+     "type": "real"
+    }
+   ]
+  },
+  {
+   "name": "Factorial",
+   "params": [
+    {
+     "name": "n",
+     "type": "real"
+    }
+   ]
+  }
+ ],
+ "global_calls": {
+  "lower_branches": [
+   "cut",
+   "def",
+   "div",
+   "len",
+   "mod",
+   "num",
+   "rand",
+   "round",
+   "rounddown",
+   "roundup",
+   "str"
+  ],
+  "upper_branches": [
+   "CUT",
+   "FALSE",
+   "NIL",
+   "NULL",
+   "TRUE"
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+// xcheck: all
+// v2.4.2（H2）：Copy 造出同名副本后，裸名 Read / Write 必须报「有 2 个同名项」，不能静默写错位置
+Start[Main]
+	Load #Enfile To [Main]
+	CreateFile [x.txt] To [C://a]
+	Write "hi" To [C://a/x.txt]
+	Copy [C://a/x.txt] To [C://b]
+	Claim s
+		Type <str>
+	Read s From [x.txt]
+	Print "不该到这行：", s, nxtl
+End[Main]

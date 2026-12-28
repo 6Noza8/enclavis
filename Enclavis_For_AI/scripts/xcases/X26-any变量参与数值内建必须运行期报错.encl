@@ -1,0 +1,7 @@
+// X26 · any 变量喂给数值内建：Round / Abs 必须在运行期报类型错误
+Start[Main]
+	Claim a
+		Type <any>
+	a Is "x"
+	Print Round(a, 2), nxtl
+End[Main]

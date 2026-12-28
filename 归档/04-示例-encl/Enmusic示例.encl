@@ -1,0 +1,35 @@
+// ==========================================
+// Enmusic · 小星星 + 和弦，Web Audio 现场合成
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Enmusic To [Main]
+
+	Print "♪ 小星星", nxtl
+
+	SetVolume(0.7)
+	SetWave("triangle")
+	Melody("C5 C5 G5 G5 A5 A5 G5", 0.55)
+	Rest(0.15)
+	Melody("F5 F5 E5 E5 D5 D5 C5", 0.55)
+	Rest(0.35)
+	Chord("C4 E4 G4", 1.6)
+	Rest(0.3)
+
+	SetWave("sine")
+	Melody("G5 G5 F5 F5 E5 E5 D5", 0.55)
+	Rest(0.15)
+	Melody("G5 G5 F5 F5 E5 E5 D5", 0.55)
+	Rest(0.35)
+	Chord("C4 F4 A4", 1.6)
+
+	Print "按 120 BPM 的拍子来一遍（时长按拍算）", nxtl
+	SetTempo(120)
+	Print "Tempo=", Tempo(), "  Beat(1)=", Beat(1), "  Beat(4)=", Beat(4), nxtl
+	Melody("C5 C5 G5 G5 A5 A5 G5", 1)
+	Rest(1)
+	Chord("C4 E4 G4", 4)
+	Beat(0)
+	Print "播放完毕（默认音色 triangle，之后切 sine）", nxtl
+End[Main]

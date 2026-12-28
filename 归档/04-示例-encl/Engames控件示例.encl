@@ -1,0 +1,48 @@
+// Enclavis 示例：画布控件（滑动条 / 旋钮 / 按钮 / 弹窗输入）
+// 拖动滑块改音量，拧旋钮改音高，按「发声」听一下，按「改名」弹窗改名
+Start[Main]
+	Load #Engames To [Main]
+	Load #Engraphics To [Main]
+	Load #Enmusic To [Main]
+	Clear()
+
+	Claim name
+		Type <str>
+	Claim vol, speed
+		Type <real>
+	Claim hits
+		Type <int>
+
+	name Is Ask("请输入玩家名字：", 150, 96)
+
+	Slider("vol", 40, 320, 240, 0, 100, 40)
+	Knob("speed", 540, 320, 44, 1, 10, 5)
+	Button("play", 40, 392, 120, 40, "发声")
+	Button("reset", 180, 392, 120, 40, "归零")
+	Button("rename", 320, 392, 140, 40, "改名")
+
+	hits Is 0
+	Repeat
+		HudClear()
+		vol Is SliderValue("vol")
+		speed Is KnobValue("speed")
+		SetVolume(vol / 100)
+		Hud(20, 24, name & "　音量 " & Round(vol, 0) & "　音高 " & Round(speed, 1))
+		Hud(20, 48, "发声次数 " & hits)
+
+		If ButtonClicked("play")
+			hits Is hits + 1
+			Tone(200 + speed * 40, 0.35)
+
+		If ButtonClicked("reset")
+			SliderSet("vol", 20)
+			KnobSet("speed", 2)
+
+		If ButtonClicked("rename")
+			name Is Ask("改成什么名字？", 150, 120)
+
+		Frames(1)
+	Until Key("Escape") or Now() > 20000
+
+	Print "结束：", name, " 一共发声 ", hits, " 次", nxtl
+End[Main]

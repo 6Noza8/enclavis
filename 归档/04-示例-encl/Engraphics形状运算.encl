@@ -1,0 +1,81 @@
+// ==========================================
+// Engraphics · 形状运算：改色/改宽/缩放/旋转/挖洞/并集/交集/空心
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Engraphics To [Main]
+
+	Claim i
+		Type <int>
+
+	// 1) 方形挖圆洞：Hole By + 改色 + 改线宽
+	PenUp()
+	GoTo(60, 60)
+	Claim box
+		Type <closedshape>
+		For i Is 0 To 3 By 1
+			Forward(140)
+			Right(90)
+	GoTo(130, 130)
+	Claim hole
+		Type <closedshape>
+		Circle(45)
+	ChangeColor(box, "#4dabf7")
+	ChangeWidth(box, 3)
+	Hole box By hole
+	Fill(box)
+
+	// 2) 复制一份，缩放 + 旋转 + 改色
+	Claim small
+		Type <closedshape>
+	small Is box
+	Scale(small, 0.5)
+	Rotate(small, 30)
+	ChangeColor(small, "#f08c00")
+	Move(small, 420, 0)
+	Fill(small)
+
+	// 3) Union：两个圆合成葫芦形
+	GoTo(120, 360)
+	Claim c1
+		Type <closedshape>
+		Circle(50)
+	Claim c2
+		Type <closedshape>
+	c2 Is c1
+	Move(c2, 90, 0)
+	Union(c1, c2)
+	ChangeColor(c1, "#37b24d")
+	Fill(c1)
+
+	// 4) Intersect：两个错开的方框只剩重叠块
+	GoTo(330, 300)
+	Claim p
+		Type <closedshape>
+		For i Is 0 To 3 By 1
+			Forward(130)
+			Right(90)
+	Claim q
+		Type <closedshape>
+	q Is p
+	Move(q, 55, 0)
+	Claim both
+		Type <closedshape>
+	both Is Intersect(p, q)
+	ChangeColor(both, "#e64980")
+	Fill(both)
+	Draw(p)
+
+	// 5) Empty：取消填充，之后 Fill 只描边
+	GoTo(540, 330)
+	Claim ring
+		Type <closedshape>
+		Circle(40)
+	Empty(ring)
+	ChangeColor(ring, "#868e96")
+	ChangeWidth(ring, 2)
+	Fill(ring)
+
+	Print "形状运算演示结束", nxtl
+End[Main]

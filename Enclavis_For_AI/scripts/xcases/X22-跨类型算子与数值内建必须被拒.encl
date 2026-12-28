@@ -1,0 +1,8 @@
+// xcheck: reject
+// v2.4.2（H3）：1 < "2" / 1 + "x" / Round("x", 2) 在解释器是类型错误，
+// 转译端也必须在转译期拒绝，不能静默给 TRUE / 1x / NaN
+Start[Main]
+	Print 1 < "2", nxtl
+	Print 1 + "x", nxtl
+	Print Round("x", 2), nxtl
+End[Main]

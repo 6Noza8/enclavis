@@ -1,0 +1,63 @@
+// ==========================================
+// #Enfile：虚拟文件系统（C 盘 / D 盘、文件夹、移动、复制、改名、通配）
+// ==========================================
+Buildenvironment[Main]
+
+Start[Main]
+	Load #Enfile To [Main]
+	Claim i
+		Type <int>
+	Claim line
+		Type <str>
+
+	Print "==== 虚拟文件系统 ====", nxtl
+	Print "两个固定虚拟盘：", Drives(), nxtl
+
+	// 1) 建文件夹（重名时 Replace 清空重建）
+	CreateFolder [Example] To [C://test]
+		Ifclash Replace
+			Print "（C://test/Example 已存在，清空重建）", nxtl
+
+	// 2) 建文件（重名时 Remain 保留旧文件）
+	CreateFile [note.txt] To [C://test/Example]
+		Ifclash Remain
+			Print "（note.txt 已存在，保留旧的）", nxtl
+
+	// 3) 移动：目标目录由 C://test 起，重名就覆盖
+	Move [note.txt] To [C://test]
+		Ifclash Replace
+			Print "（目标已有同名文件，已覆盖）", nxtl
+
+	// 4) 复制到子文件夹
+	Copy [note.txt] To [C://test/Example]
+		Ifclash Remain
+			Print "（复制目标已存在，跳过）", nxtl
+
+	// 5) 删掉刚才的副本，只留 C://test/note.txt
+	Delete [note.txt] From [C://test/Example]
+
+	// 6) 打开文件：From 里用 ** 表示「任意层子文件夹」
+	Openfile [note.txt] From [C://test**]
+		Write "第一行：hello enclavis" To [note.txt]
+		Read line From [note.txt]
+		Print "读回：", line, nxtl
+	Endfile [note.txt]
+
+	// 7) 改名：{i} 直接插进文件名；重名时依次退让
+	i Is 1
+	Rename [note.txt] To [note{i}.txt]
+		Ifclash Remain
+			Rename [note.txt] To [note{i+1}.txt]
+				Ifclash Remain
+					Print "两次都重名，放弃改名", nxtl
+
+	// 8) 文件夹也能改名
+	Rename [Example] To [Example{i}]
+
+	// 9) 查询
+	Print "C://test 下：", List("C://test"), nxtl
+	Print "其中的文件夹：", Folders("C://test"), nxtl
+	Print "总文件数：", FileCount(), nxtl
+	Print "D://x 存在吗？", Exists("D://x"), nxtl
+	Print "切到「虚拟文件」页可以看目录树。", nxtl
+End[Main]

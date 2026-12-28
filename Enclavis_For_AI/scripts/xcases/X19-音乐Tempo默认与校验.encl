@@ -1,0 +1,11 @@
+// X19：Tempo() 不设时默认 60；SetTempo(<=0) 明确报错（此前解释器 60 / JS 120 且 JS 夹到 20）
+// 说明：音频接口只有 JS 目标有真实现，故只比 js
+// xcheck: js
+Start[Main]
+	Load #Enmusic To [Main]
+	Print "default=", Tempo(), nxtl
+	SetTempo(120)
+	Print "set=", Tempo(), nxtl
+	SetTempo(0)
+	Print "不该到这", nxtl
+End[Main]

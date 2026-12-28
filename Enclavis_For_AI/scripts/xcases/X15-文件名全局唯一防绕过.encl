@@ -1,0 +1,11 @@
+// v2.4.0 验收 2.4：Rename 不能把名字搬到别的目录（全局唯一），裸名遇到同名项要报歧义
+Start[Main]
+	Load #Enfile To [Main]
+	Print "== Rename 撞名 ==", nxtl
+	CreateFolder [a] To [C://]
+	CreateFolder [b] To [C://]
+	CreateFile [a.txt] To [C://a]
+	CreateFile [b.txt] To [C://b]
+	Rename [C://a/a.txt] To [b.txt]
+	Print "不该到这里", nxtl
+End[Main]
