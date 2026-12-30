@@ -1,0 +1,42 @@
+name: import-release
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch package
+        run: |
+          curl -fL --retry 2 --retry-delay 3 --max-time 300 -o /tmp/pkg.zip \
+            "https://aka.doubaocdn.com/s/EOFkeKVXG0"
+          ls -l /tmp/pkg.zip
+          echo "0ba3bb993110a798b5e4297622a557ad  /tmp/pkg.zip" | md5sum -c -
+          unzip -q /tmp/pkg.zip -d /tmp/pkg
+          echo '--- top level ---'
+          ls -la /tmp/pkg
+      - name: Copy into repo
+        run: |
+          rsync -a --exclude='.git' /tmp/pkg/ ./
+          ls -la | head -40
+      - name: Verify manifest
+        run: |
+          sha256sum -c MANIFEST.sha256 | tail -5
+      - name: Commit and push
+        run: |
+          git config user.name "6Noza8"
+          git config user.email "hehe0216@outlook.com"
+          git rm -q --cached .github/workflows/import-release.yml
+          rm -f .github/workflows/import-release.yml
+          git add -A
+          git commit -m "import Enclavis workbench v2.4.5 package (179 files, md5 0ba3bb99)" || echo 'nothing to commit'
+          git push origin HEAD:main
