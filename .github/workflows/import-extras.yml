@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch skill pack
         run: |
-          curl -fL --retry 2 --retry-delay 3 --max-time 300 -o /tmp/skill.zip \
-            "https://aka.doubaocdn.com/s/fQf1Zu6viM"
+          curl -fL --http1.1 --retry 3 --retry-delay 5 --max-time 300 -o /tmp/skill.zip \
+            "https://aka.doubaocdn.com/s/PZU2s0rCCU"
           ls -l /tmp/skill.zip
           echo "540d329b6f28637fa283114e482f7f0b  /tmp/skill.zip" | md5sum -c -
           unzip -q /tmp/skill.zip -d /tmp/skill
