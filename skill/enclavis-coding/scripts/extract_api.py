@@ -91,7 +91,7 @@ def extract_meta(src):
     version = max(set(vers), key=vers.count) if vers else "unknown"
     step = re.search(r"(\d[\d_]*)", src[src.find("执行步数超过上限") - 200 : src.find("执行步数超过上限") + 10]) if "执行步数超过上限" in src else None
     step_limit = None
-    for pat in (r"MAX_STEPS\s*=\s*([\d_]+)", r"\bn\s*>\s*([\d_]{5,})", r"步数超过上限[^0-9]{0,40}([\d_]{5,})"):
+    for pat in (r"MAX_STEPS\s*=\s*([\d_]+)", r"default:\s*\{[^}]*?steps:\s*([\d_]+)", r"\bn\s*>\s*([\d_]{5,})", r"步数超过上限[^0-9]{0,40}([\d_]{5,})"):
         m = re.search(pat, src)
         if m:
             step_limit = int(m.group(1).replace("_", ""))
