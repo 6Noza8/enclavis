@@ -1,11 +1,11 @@
 {
   "name": "Enclavis Workbench",
-  "version": "2.4.4",
-  "released": "2026-12-28",
+  "version": "2.4.5",
+  "released": "2026-12-30",
   "entry": "Enclavis工作台.html",
-  "bytes": 920466,
-  "md5": "3a5d14e01d41ee55062d501878f32dc2",
-  "sha256": "7269d5604d5c38917594e621946c052c146f386746a775a7f99bcd948f4b58c8",
+  "bytes": 926716,
+  "md5": "10ec5fc2b7622b6ae421388f7d6b2add",
+  "sha256": "969bd85f4abdd7dbaab3a025158c447b24a851628f1b16314f131e53bd18972e",
   "runtime": {
     "form": "single-file HTML",
     "offline": true,
@@ -103,13 +103,13 @@
     "examples": "examples/",
     "screenshots_current": "截图/",
     "archive_readonly": "归档/",
-    "package": "Enclavis工作台-v2.4.4.zip",
+    "package": "Enclavis工作台-v2.4.5.zip",
     "package_contents": [
       "Enclavis工作台.html",
       "7 个入口文档（README / AGENTS / VERSION.json / MANIFEST.sha256 / 使用指南 / AI 使用指南 / 文件谱系）",
       "Enclavis_For_AI/（SKILL.md、syntax、errors、transpiler、api/、references/、scripts/、baseline/）",
       "examples/",
-      "截图/（16 张）",
+      "截图/（24 张）",
       "归档/（5 组 51 个文件，只读）"
     ]
   },
@@ -154,6 +154,11 @@
       "file": "Enclavis工作台-v2.4.3.zip",
       "version": "2.4.3",
       "reason": "被 v2.4.4 取代：E1–E8 跨端缺陷修复（字符串比较 / Mod 负数 / Num 字面量 / 返回数组 / 写越界 / C# Cut / 函数内声明）"
+    },
+    {
+      "file": "Enclavis工作台-v2.4.4.zip",
+      "version": "2.4.4",
+      "reason": "被 v2.4.5 取代：死循环兜底限制改为四档可配（步数/单循环/递归深度联动），高风险档工作台内确认；语义与五端一致性不变"
     }
   ],
   "known_limits": [
@@ -163,13 +168,13 @@
     "虚拟盘 C:/D: 只存在于内存，刷新即丢",
     "虚拟盘无「当前目录」：文件名（不含目录）全局唯一，CreateFile / CreateFolder 在创建时报重名错误；Rename 撞到别的条目也报错；Copy 是文档化例外（按定义会造同名副本，裸名引用需写完整路径）",
     "整数只精确到 2^53：Fact/Perm/Comb 越界直接报错；普通 + - * 仍按双精度浮点计算，不做额外检查",
-    "递归深度上限 2000 层"
+    "兜底限制四档可配（顶栏 ⏱）：默认档 120 万步 / 单循环 500 万 / 递归 2000 层；放宽档（500 万 / 关闭限制）切换前弹工作台内确认窗；「关闭限制」档无步数兜底，只能手动停止"
   ],
   "note": "部分内容由豆包 AI 生成",
-  "semantics_revision": "2.4.4",
+  "semantics_revision": "2.4.5",
   "semantics": {
     "equality": "= / <> 跨类型：类型不同直接 FALSE / TRUE，不报错（与 JS/Python/C++ 运行时 eq() 一致）；大小比较 < > <= >= 跨类型报类型错误",
-    "step_limit": "唯一来源 Enclavis.MAX_STEPS = 1200000，界面三套循环与无头 interpret() 共用",
+    "step_limit": "默认档 Enclavis.limitSteps()=1,200,000；四档表 STEP_LIMITS（tight/default/loose/none），总步数 / 单循环迭代 / 递归深度联动；UI 三套循环与无头 interpret() 都读 getter，不写第二个数字",
     "error_steps": "错误路径也回填已执行步数（此前恒为 0）",
     "string_keywords": "字符串字面量内的关键词（如 By）不参与语法判定",
     "cpp_runtime": "C++ 运行时 eq() 增加「跨类型恒假」兜底模板（原来是 double→bool 隐式转换导致跨类型为真）；fmt()/num() 增加 int / long long 重载，修掉整数字面量引发的编译二义",
@@ -180,7 +185,7 @@
     "precision": "<num> 是正式名、<int> 是别名：整数只精确到 2^53 = 9007199254740992；Fact/Perm/Comb 越界报「超出精确整数范围」，五端文案逐字一致；报错前先冲刷输出缓冲",
     "loop_var": "For 循环正常结束后，循环变量停在最后一个有效值（不是越界值）；一次都没进循环保持原值；Break / Exit 也停在当前有效值。六端一致",
     "num_format": "real 打印规则：|x|>=1e15 或 0<|x|<1e-6 → 科学计数去尾零（1e+25 / 1.5e-7）；其余整数值打全整数、非整数 6 位去尾零",
-    "recursion": "调用层数上限 2000（错误文案带数字）；文档 §7 同步",
+    "recursion": "调用层数上限随档位联动（默认 2000，tight 800，loose/none 5000）；错误文案带当前档位值",
     "fs_unique": "虚拟盘文件名 / 文件夹名（不含目录）全局唯一：CreateFile / CreateFolder / Rename 在创建时报重名错误；Copy 是文档化例外（会造出同名副本，此后裸名引用会报「有 N 个同名项…请写完整路径」）",
     "unsupported_call": "非 JavaScript 目标的图形 / 音频 / 交互 / 字体调用改为抛错（带行号诊断），不再静默返回占位",
     "exit_fact": "Exit 与 Break 同义（转译给 warn 建议改 Break）；Factorial 调用点给 warn 建议改 Fact；新增 PosX()/PosY()",
@@ -199,6 +204,7 @@
     "run_js_error_path": "「运行 JS」的错误路径与成功路径共用同一个终点 finish()：撤 5 秒看门狗、摘 message 监听、追加收尾行；RT.err 打消息后造 Error 并抛（带 __enclavisReported 标记，外壳 catch 去重），因此生成器里「RT.err 后继续」的检查（如 For 的 By 步长不能为 0）真的中止；RT.crash 只 post 不再抛，避免未处理 Promise 拒绝",
     "cross_target_compare": "< > <= >= 在 C++/Java/C# 由运行时 acmp 做词法比较（v2.4.4）",
     "mod_sign": "Div/Mod 截断取余，符号跟被除数；五端与解释器一致（v2.4.4 修 Java/C# 的 floor 取模）",
-    "array_write_bounds": "数组写越界一律报错：下标 N 越界（长度 M），五端与解释器同一句（v2.4.4）"
+    "array_write_bounds": "数组写越界一律报错：下标 N 越界（长度 M），五端与解释器同一句（v2.4.4）",
+    "limit_tiers": "v2.4.5：兜底限制可在顶栏 ⏱ 手选四档；loose/none 为风险档，切换前弹工作台内确认窗；档位持久化于 localStorage enclavis:limit，运行中切换下次运行生效；none 档步数与循环守卫为 Infinity，但递归深度仍保留 5000 栈兜底"
   }
 }

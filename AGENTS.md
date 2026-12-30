@@ -1,16 +1,16 @@
 # AGENTS.md — 给 AI 工具的操作契约
 
-本目录是一个自创语言 **Enclavis** 的单文件工作台项目。读完本文件 + `VERSION.json`，你就能安全操作，不需要先通读 0.88 MB（920,466 B）的 HTML。
+本目录是一个自创语言 **Enclavis** 的单文件工作台项目。读完本文件 + `VERSION.json`，你就能安全操作，不需要先通读 0.89 MB（926,716 B）的 HTML。
 
 ## 0. 一句话定位
 
-`Enclavis工作台.html` 是**唯一**权威程序（v2.4.4，md5 `3a5d14e01d41ee55062d501878f32dc2`）。
+`Enclavis工作台.html` 是**唯一**权威程序（v2.4.5，md5 `10ec5fc2b7622b6ae421388f7d6b2add`）。
 `Enclavis编译器.html`、`Enclavis转译器.html` 是退役前身，**不要**拿来回答或交付。
 
 ## 1. 动手前先校验
 
 ```bash
-md5sum "Enclavis工作台.html"        # 期望 3a5d14e01d41ee55062d501878f32dc2
+md5sum "Enclavis工作台.html"        # 期望 10ec5fc2b7622b6ae421388f7d6b2add
 bash scripts/verify.sh              # 一条命令：校验和 → 版本 → API 漂移 → 冒烟 → 批量自检 → 跨目标比对 → 18 示例基线 → 控制流门禁 → 界面烟雾
 ```
 

@@ -988,7 +988,7 @@ body.trans-mode #viewTrans .phead #t-samples{flex:0 1 auto;min-width:0;max-width
 
 <div class="bar">
   <div class="brand" id="btnAbout" title="关于 Enclavis（点开看简介）">
-    <b>Enclavis</b><span class="ver">v2.4.4</span><span class="sub">环境式过程语言</span><span class="lnk">简介 ↗</span>
+    <b>Enclavis</b><span class="ver">v2.4.5</span><span class="sub">环境式过程语言</span><span class="lnk">简介 ↗</span>
   </div>
   <div class="actions">
     <button id="btnRun" class="primary" title="Ctrl+Enter">▶ 运行</button>
@@ -1004,6 +1004,7 @@ body.trans-mode #viewTrans .phead #t-samples{flex:0 1 auto;min-width:0;max-width
     <button id="btnAuto" class="tgl on" title="自动补全：输入字母时提示，Ctrl+Space 手动呼出">→ 补全</button>
     <button id="btnFix" class="tgl on" title="自动纠正：把拼错的关键字（如 Pritn → Print）就地改对">✓ 纠错</button>
     <span class="filebtn" title="载入 .ttf / .otf / .woff 字体，供 &lt;font&gt; 使用">Ⓣ 字体<input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf"></span>
+    <div class="dd"><button id="btnLimit" title="死循环兜底档位：步数 / 单循环 / 递归深度">⏱ <span id="limitBtnLabel">120 万</span></button><div id="limitMenu" class="ddmenu" style="display:none"></div></div>
     <button id="btnLang" title="界面语言 / UI language：中文 ⇄ English">EN</button>
     <button id="btnClear">✕ 清屏</button>
   </div>
@@ -1213,7 +1214,7 @@ Claim fact
     Return n * fact(n - 1)
 
 Print add(2, 3), nxtl</pre>
-        <p>函数写在 <code>Claim</code> 块里；参数类型必须匹配，返回类型不写就按原值返回。<code>Return</code> 立即结束函数。递归可用，深度上限 2000 层，也注意步数上限（120 万步）。</p>
+        <p>函数写在 <code>Claim</code> 块里；参数类型必须匹配，返回类型不写就按原值返回。<code>Return</code> 立即结束函数。递归可用，深度默认上限 2000 层（随顶栏 ⏱ 档位联动），也注意默认档步数上限（120 万步，档位可在顶栏 ⏱ 切换）。</p>
 
         <h4 id="h-io">8. 输入与输出</h4>
         <table>
@@ -1386,7 +1387,7 @@ Claim fact
     Return n * fact(n - 1)
 
 Print add(2, 3), nxtl</pre>
-        <p>Functions are declared inside a <code>Claim</code> block; argument types must match, and with no Returntype the value passes through as-is. <code>Return</code> ends the function immediately. Recursion works — mind the step cap (about 1.2 million steps).</p>
+        <p>Functions are declared inside a <code>Claim</code> block; argument types must match, and with no Returntype the value passes through as-is. <code>Return</code> ends the function immediately. Recursion works — mind the default caps (about 1.2M steps, 2000 recursion depth; tiers selectable via the ⏱ button in the top bar).</p>
 
         <h4>8. Input and output</h4>
         <table>
@@ -1459,26 +1460,52 @@ Print add(2, 3), nxtl</pre>
 <!-- ========== 关于 / 导出 弹层 ========== -->
 <div class="modal" id="aboutModal">
   <div class="sheet">
-    <h3>Enclavis <span class="sub">v2.4.4 · 环境式过程语言 · 单文件编译器 + 双向转译器</span></h3>
+    <h3>Enclavis <span class="sub">v2.4.5 · 环境式过程语言 · 单文件编译器 + 双向转译器</span></h3>
     <div class="body">
       <div class="lz">
       <p><strong>Enclavis</strong> 是一门缩进即语法的过程语言：变量先 <code>Claim</code> 声明并写 <code>Type</code>，代码按环境（Environment）分层，用 <code>Import</code> 跨环境取函数。解释器、编辑器、六个内置库和双向转译器全在这一个 HTML 里，断网可用、数据不出本机。</p>
       <p>适合做三件事：<strong>学编程基础</strong>（类型、分支、循环、数组、函数、递归）、<strong>画图与做小游戏</strong>（海龟、形状、键鼠、控件、声音）、<strong>看一门语言怎么被实现和转译</strong>（同一份内核既是解释器，也是五种语言的代码生成器）。</p>
       <p>内置库：<code>#Engraphics</code> 绘图 · <code>#Engames</code> 交互与控件 · <code>#Enmusic</code> 合成音乐 · <code>#Enfonts</code> 字体 · <code>#Enmaths</code> 数学 · <code>#Enfile</code> 虚拟文件（C: / D:）。四款开源字体开箱可用。</p>
-      <p><strong>v2.4.4 的转译器</strong>：正向可转 <code>JavaScript / Python / C++ / Java / C#</code>，图形、音频、交互、字体在 JS 目标里是真调用（浏览器里能出画面、出声），其它目标保留调用并给诊断；反向可把 JS / Python / C++ / Java / C# 还原成 Enclavis；两侧源码都有行号与语法高亮，另有「往返」对比与「自检」批量体检。</p>
+      <p><strong>v2.4.5 的转译器</strong>：正向可转 <code>JavaScript / Python / C++ / Java / C#</code>，图形、音频、交互、字体在 JS 目标里是真调用（浏览器里能出画面、出声），其它目标保留调用并给诊断；反向可把 JS / Python / C++ / Java / C# 还原成 Enclavis；两侧源码都有行号与语法高亮，另有「往返」对比与「自检」批量体检。</p>
       <p>顶栏「▾ 示例」有 18 个由浅入深的示例；右侧「语法速查」是完整手册；顶栏「EN / 中文」切换界面语言。</p>
-      <div class="crumb">Enclavis v2.4.4 ｜ Made by Nøza using Doubao ｜ 单文件 · 无外部依赖 · 数据只留在本机浏览器</div>
+      <div class="crumb">Enclavis v2.4.5 ｜ Made by Nøza using Doubao ｜ 单文件 · 无外部依赖 · 数据只留在本机浏览器</div>
       </div>
       <div class="le">
       <p><strong>Enclavis</strong> is a procedural language where indentation is the syntax: variables are declared with <code>Claim</code> plus a <code>Type</code>, code is layered into environments, and <code>Import</code> pulls functions across them. The interpreter, the editor, six built-in libraries and a two-way transpiler all live in this single HTML file — offline, nothing leaves your machine.</p>
       <p>It is good for three things: <strong>learning the basics</strong> (types, branches, loops, arrays, functions, recursion), <strong>drawing and building small games</strong> (turtle, shapes, keyboard/mouse, widgets, sound), and <strong>seeing how a language gets implemented and transpiled</strong> (one core serves as both interpreter and code generator).</p>
       <p>Built-in libraries: <code>#Engraphics</code> drawing · <code>#Engames</code> input &amp; widgets · <code>#Enmusic</code> synthesis · <code>#Enfonts</code> fonts · <code>#Enmaths</code> maths · <code>#Enfile</code> virtual disk (C: / D:). Four open-source fonts are bundled.</p>
-      <p><strong>The v2.4.4 transpiler</strong>: forward to <code>JavaScript / Python / C++ / Java / C#</code> — graphics, audio, input and fonts are real calls on the JS target (they actually paint and play in a browser), while other targets keep the calls and report diagnostics; reverse turns JS / Python / C++ / Java / C# back into Enclavis; both source panes have line numbers and syntax highlighting, plus a <em>Round-trip</em> diff and a batch <em>Audit</em>.</p>
+      <p><strong>The v2.4.5 transpiler</strong>: forward to <code>JavaScript / Python / C++ / Java / C#</code> — graphics, audio, input and fonts are real calls on the JS target (they actually paint and play in a browser), while other targets keep the calls and report diagnostics; reverse turns JS / Python / C++ / Java / C# back into Enclavis; both source panes have line numbers and syntax highlighting, plus a <em>Round-trip</em> diff and a batch <em>Audit</em>.</p>
       <p>“▾ Samples” in the top bar holds 18 graduated examples; “Syntax” on the right is the full manual; the “EN / 中文” button switches the interface language.</p>
-      <div class="crumb">Enclavis v2.4.4 ｜ Made by Nøza using Doubao ｜ single file · no external dependencies · data stays in your browser</div>
+      <div class="crumb">Enclavis v2.4.5 ｜ Made by Nøza using Doubao ｜ single file · no external dependencies · data stays in your browser</div>
       </div>
     </div>
     <div class="foot"><button id="aboutClose" class="primary">知道了</button></div>
+  </div>
+</div>
+
+<div class="modal" id="limitModal">
+  <div class="sheet" style="width:min(520px,100%)">
+    <h3><span id="limitModalTitle">放宽兜底限制</span></h3>
+    <div class="body">
+      <div class="lz">
+        <p>你选择的是<strong>高风险兜底档位</strong>。切换前请确认：</p>
+        <p>· 真死循环要跑更久才会被切断，期间占用主线程；</p>
+        <p>· 循环里持续往数组、字符串、输出区追加内容会推高内存；</p>
+        <p>· 选「关闭限制」后没有步数兜底，只能点「■ 停止」手动中止；</p>
+        <p>· 档位在<strong>下次运行</strong>生效，不影响当前正在跑的程序。</p>
+      </div>
+      <div class="le">
+        <p>You are picking a <strong>high-risk safety limit</strong>. Please confirm before switching:</p>
+        <p>· a real infinite loop runs much longer before it is cut off, holding the main thread;</p>
+        <p>· loops that keep appending to arrays, strings or output push memory up;</p>
+        <p>· with limits off there is no step fallback — only the ■ Stop button can abort;</p>
+        <p>· the new limit applies to the <strong>next run</strong>, not the current one.</p>
+      </div>
+    </div>
+    <div class="foot">
+      <button id="limitCancel" class="ghost">取消</button>
+      <button id="limitOk" class="primary">确认切换</button>
+    </div>
   </div>
 </div>
 
@@ -1515,8 +1542,23 @@ class ReturnSignal{ constructor(v){ this.value=v; } }
 class BreakSignal{ constructor(line){ this.line=line; } }
 class ContinueSignal{ constructor(line){ this.line=line; } }
 
-/* 单次运行步数上限：唯一来源。UI 的三套运行循环与无头 interpret() 都读这一个值 */
-const MAX_STEPS=1_200_000;
+/* v2.4.5：兜底限制四档可配（总步数 / 单循环迭代 / 递归深度联动）。
+   UI 的三套运行循环与无头 interpret() 都读这里的 getter，不写第二个数字。 */
+const STEP_LIMITS={
+  tight:  { zh:'12 万步',  en:'120k',  steps:120_000,    loops:600_000,    depth:800,  risk:false },
+  default:{ zh:'120 万步', en:'1.2M', steps:1_200_000, loops:5_000_000, depth:2000, risk:false },
+  loose:  { zh:'500 万步', en:'5M',   steps:5_000_000, loops:20_000_000,depth:5000, risk:true  },
+  none:   { zh:'关闭限制', en:'Off',  steps:Infinity,   loops:Infinity,   depth:5000, risk:true  }
+};
+let curLimitKey='default';
+let curLimit=STEP_LIMITS.default;
+function setLimit(key){ if(STEP_LIMITS[key]){ curLimitKey=key; curLimit=STEP_LIMITS[key]; } }
+function limitKey(){ return curLimitKey; }
+function limitSteps(){ return curLimit.steps; }
+function limitLoops(){ return curLimit.loops; }
+function limitDepth(){ return curLimit.depth; }
+/* MAX_STEPS 保留为默认档数值，供旧外部读取（Enclavis.MAX_STEPS）；运行阈值以 getter 为准 */
+const MAX_STEPS=STEP_LIMITS.default.steps;
 
 /* ---------- 词法工具 ---------- */
 function stripComment(line){
@@ -3648,7 +3690,7 @@ function* callFunc(name, argNodes, ctx){
     }
     throw new LangError('未定义的函数 “'+name+'”'+hint, ctx.line, '语义');
   }
-  if(ctx.depth>2000) throw new LangError('调用层数过深（递归超过 2000 层）', ctx.line, '运行');
+  if(ctx.depth>curLimit.depth) throw new LangError('调用层数过深（递归超过 '+curLimit.depth+' 层）', ctx.line, '运行');
   const needArgs=fn.params.filter(p=>!p.opt).length;
   if(argNodes.length<needArgs || argNodes.length>fn.params.length){
     const want=(needArgs===fn.params.length)? String(fn.params.length) : (needArgs+'~'+fn.params.length);
@@ -3902,7 +3944,7 @@ function* execStmt(s, ctx){
       while(true){
         try{ yield* execStmts(s.body, ctx); }
         catch(e){ if(e instanceof BreakSignal) break; if(!(e instanceof ContinueSignal)) throw e; }
-        if(++guard>5_000_000) throw new LangError('Repeat 循环超过上限（疑似死循环）', s.line, '运行');
+        if(++guard>curLimit.loops) throw new LangError('Repeat 循环超过上限（疑似死循环）', s.line, '运行');
         if(s.cond && truthy(yield* evalE(s.cond, ctx))) break;
       }
       return;
@@ -3928,7 +3970,7 @@ function* execStmt(s, ctx){
         try{ yield* execStmts(s.body, ctx); }
         catch(e){ if(e instanceof BreakSignal) break; if(!(e instanceof ContinueSignal)) throw e; }
         i=i+stepV;
-        if(++guard>5_000_000) throw new LangError('For 循环超过上限（疑似死循环）', s.line, '运行');
+        if(++guard>curLimit.loops) throw new LangError('For 循环超过上限（疑似死循环）', s.line, '运行');
       }
       return;
     }
@@ -4283,7 +4325,7 @@ function interpret(src, inputText){
       if(r.value && r.value.needText){
         throw new LangError('输入不足：Ask 在等待界面输入（命令行环境无法提供）', ctx.line, '输入');
       }
-      if(++n>MAX_STEPS) throw new LangError('执行步数超过上限 '+MAX_STEPS+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', ctx.line, '运行');
+      if(++n>curLimit.steps) throw new LangError('执行步数超过上限 '+curLimit.steps+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', ctx.line, '运行');
     }
     res.output=ctx.out.join('');
     res.steps=n;
@@ -4327,8 +4369,8 @@ function interpret(src, inputText){
   return res;
 }
 
-global.Enclavis={interpret, parseProgram, createContext, runProgram, LangError, ReturnSignal, BreakSignal, ContinueSignal, FontV,
-  MAX_STEPS, maskStrings,
+global.Enclavis={interpret, parseProgram, createContext, runProgram, LangError, ReturnSignal, BreakSignal, ContinueSignal, FontV, fmt, fmtNum, stripComment,
+  MAX_STEPS, maskStrings, setLimit, limitKey, limitSteps, limitLoops, limitDepth, STEP_LIMITS,
   addFont:addFontBytes, listFonts:function(){ return Array.from(FONT_STORE.keys()); }, CharV, fmt, fmtNum, stripComment};
 })(typeof window!=='undefined'?window:globalThis);
 /*@CORE-END*/
@@ -4655,7 +4697,8 @@ function outText(t,cls){
 }
 
 /* ---------- 运行驱动 ---------- */
-const MAX_STEPS=(Enclavis.MAX_STEPS||1_200_000);   /* 唯一来源在核心 Enclavis.MAX_STEPS，别在这里写第二个数 */
+/* v2.4.5：阈值读核心 getter Enclavis.limitSteps()，本常量只留作旧引用兜底 */
+const MAX_STEPS=(Enclavis.MAX_STEPS||1_200_000);
 
 function buildRun(){
   clearOutput(); clearMarks();
@@ -4791,8 +4834,8 @@ function pump(val){
         run.timer=st.timer;
         return;
       }
-      if(st.steps>MAX_STEPS)
-        throw new Enclavis.LangError('执行步数超过上限 '+MAX_STEPS+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', st.ctx.line, '运行');
+      if(st.steps>Enclavis.limitSteps())
+        throw new Enclavis.LangError('执行步数超过上限 '+Enclavis.limitSteps()+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', st.ctx.line, '运行');
       if(++n>=3000) break;
       /* 本节有输出：小步切片，画面才能一行一行往下走 */
       if(n>=120 && st.ctx && st.ctx.out && st.ctx.out.length!==outMark) break;
@@ -4835,8 +4878,8 @@ function stepWith(val){
     if(r.value && r.value.needInput){ pauseForInput(r.value); return; }
     if(r.value && r.value.needText){ pauseForAsk(r.value.needText); return; }
     if(r.value && r.value.waitMs!==undefined){ setTimeout(function(){ stepWith(undefined); }, Math.max(0,r.value.waitMs)); return; }
-    if(st.steps>MAX_STEPS)
-      throw new Enclavis.LangError('执行步数超过上限 '+MAX_STEPS+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', st.ctx.line, '运行');
+    if(st.steps>Enclavis.limitSteps())
+      throw new Enclavis.LangError('执行步数超过上限 '+Enclavis.limitSteps()+'（疑似死循环：Repeat…Forever 里需要有 Break / Exit 出口）', st.ctx.line, '运行');
     setCurrentLine(r.value.line);
     setStatus('单步 · 即将执行第 '+r.value.line+' 行');
     renderAll();
@@ -5977,6 +6020,82 @@ document.addEventListener('click',()=>{ const m=$('sampleMenu'); if(m) m.style.d
    菜单作为它的子孙会被裁成一条 30px 的细带（看起来就是「点不开」）。 */
 try{ document.body.appendChild($('sampleMenu')); }catch(e){}
 
+/* ---------- 兜底档位（v2.4.5）：步数 / 单循环 / 递归深度四档联动 ---------- */
+const LIMIT_KEYS=Object.keys(Enclavis.STEP_LIMITS);
+let pendingLimitKey=null;
+
+function limitLabel(key){
+  const L=Enclavis.STEP_LIMITS[key];
+  return window.LANG==='en'?L.en:L.zh;
+}
+function limitHint(key){
+  const L=Enclavis.STEP_LIMITS[key];
+  const s=!isFinite(L.steps)?'∞':String(L.steps);
+  const lo=!isFinite(L.loops)?'∞':String(L.loops);
+  const d=String(L.depth);
+  return window.LANG==='en'
+    ? 'steps '+s+' · loop '+lo+' · depth '+d
+    : '步数 '+s+' · 单循环 '+lo+' · 递归 '+d;
+}
+function applyLimit(key){
+  if(!Enclavis.STEP_LIMITS[key]) return;
+  Enclavis.setLimit(key);
+  try{ localStorage.setItem('enclavis:limit', key); }catch(e){}
+  const lab=$('limitBtnLabel');
+  if(lab) lab.textContent=limitLabel(key);
+  setStatus(window.TT('兜底档位：','Limit: ')+limitLabel(key));
+}
+function buildLimitMenu(){
+  const menu=$('limitMenu'); menu.innerHTML='';
+  LIMIT_KEYS.forEach(key=>{
+    const L=Enclavis.STEP_LIMITS[key];
+    const b=document.createElement('button');
+    b.className='item'+(key===Enclavis.limitKey()?' it-cur':'');
+    b.innerHTML='<span class="it-name">'+esc(limitLabel(key))+(L.risk?'　⚠':'')+'</span><span class="it-hint">'+esc(limitHint(key))+'</span>';
+    b.onclick=(e)=>{ e.stopPropagation(); menu.style.display='none'; chooseLimit(key); };
+    menu.appendChild(b);
+  });
+}
+function chooseLimit(key){
+  const L=Enclavis.STEP_LIMITS[key];
+  if(L.risk){ pendingLimitKey=key; $('limitModal').classList.add('on'); }
+  else applyLimit(key);
+}
+$('btnLimit').onclick=(e)=>{
+  e.stopPropagation(); closeAC();
+  const menu=$('limitMenu');
+  if(menu.style.display==='block'){ menu.style.display='none'; return; }
+  buildLimitMenu();
+  menu.style.width='min(296px, calc(100vw - 16px))';
+  const r=$('btnLimit').getBoundingClientRect();
+  menu.style.position='fixed';
+  menu.style.left=Math.max(8, Math.min(r.left, window.innerWidth-312))+'px';
+  menu.style.top=(r.bottom+6)+'px';
+  menu.style.right='auto';
+  menu.style.display='block';
+};
+document.addEventListener('click',()=>{ const m=$('limitMenu'); if(m) m.style.display='none'; });
+try{ document.body.appendChild($('limitMenu')); }catch(e){}
+
+/* 高风险档确认弹窗 */
+function closeLimitModal(){ pendingLimitKey=null; $('limitModal').classList.remove('on'); }
+$('limitCancel').onclick=closeLimitModal;
+$('limitOk').onclick=()=>{ if(pendingLimitKey) applyLimit(pendingLimitKey); closeLimitModal(); };
+$('limitModal').addEventListener('click',(e)=>{ if(e.target===$('limitModal')) closeLimitModal(); });
+document.addEventListener('keydown',(e)=>{
+  if(e.key==='Escape' && $('limitModal').classList.contains('on')){ e.stopPropagation(); closeLimitModal(); }
+});
+window.__refreshLimitLabel=function(){ const lab=$('limitBtnLabel'); if(lab) lab.textContent=limitLabel(Enclavis.limitKey()); };
+
+/* 启动：读持久化档位（无 localStorage 或非法值时回默认档） */
+(function(){
+  let saved='default';
+  try{ saved=localStorage.getItem('enclavis:limit')||'default'; }catch(e){}
+  if(!Enclavis.STEP_LIMITS[saved]) saved='default';
+  applyLimit(saved);
+})();
+
+
 /* ---------- 标签页 ---------- */
 document.querySelectorAll('.tabs button').forEach(btn=>{
   btn.onclick=()=>{
@@ -6011,7 +6130,7 @@ document.querySelectorAll('.tabs button').forEach(btn=>{
 <div id="viewTrans">
 
 <div class="bar">
-  <div class="brand"><span class="logo">E</span><b>Enclavis</b><span class="sub">转译器</span><span class="ver">v2.4.4</span></div>
+  <div class="brand"><span class="logo">E</span><b>Enclavis</b><span class="sub">转译器</span><span class="ver">v2.4.5</span></div>
   <div class="modes" id="t-modes" title="切换正向 / 反向">
     <button class="mode on" data-mode="fwd">正向</button>
     <button class="mode" data-mode="rev">反向</button>
@@ -6080,7 +6199,7 @@ document.querySelectorAll('.tabs button').forEach(btn=>{
 
 <div class="modal" id="t-aboutModal">
   <div class="modalbox">
-    <div class="mhead"><b>Enclavis 转译器</b><span class="ver">v2.4.4</span><span class="grow"></span><button class="ghost tiny" id="t-btnCloseAbout">关闭</button></div>
+    <div class="mhead"><b>Enclavis 转译器</b><span class="ver">v2.4.5</span><span class="grow"></span><button class="ghost tiny" id="t-btnCloseAbout">关闭</button></div>
     <div class="mbody" id="t-aboutBody"></div>
   </div>
 </div>
@@ -15625,7 +15744,7 @@ End[Main]`
   /* ---------------- 说明 ---------------- */
   const ABOUT_ZH = `
 <h4>这是什么</h4>
-<p><b>双向</b>工作台（v2.4.4）：正向把 Enclavis 转成 <b>JavaScript / Python / C++ / Java / C#</b> 五种语言；反向把这五种语言的代码还原成 Enclavis 源码。点左上角「正向 / 反向」切换。</p>
+<p><b>双向</b>工作台（v2.4.5）：正向把 Enclavis 转成 <b>JavaScript / Python / C++ / Java / C#</b> 五种语言；反向把这五种语言的代码还原成 Enclavis 源码。点左上角「正向 / 反向」切换。</p>
 <h4>正向：Enclavis → 五种语言</h4>
 <ul>
 <li>转译结果自带一段运行时（runtime），负责数字格式化、动态数组、虚拟文件系统这些目标语言本身没有的东西，生成的文件可以直接跑，不需要额外依赖。</li>
@@ -15662,7 +15781,7 @@ End[Main]`
 
   const ABOUT_EN = `
 <h4>What this is</h4>
-<p>A <b>two-way</b> workbench (v2.4.4): forward from Enclavis to <b>JavaScript / Python / C++ / Java / C#</b>; reverse from any of those five back to Enclavis source. Switch with “Forward / Reverse” at the top left.</p>
+<p>A <b>two-way</b> workbench (v2.4.5): forward from Enclavis to <b>JavaScript / Python / C++ / Java / C#</b>; reverse from any of those five back to Enclavis source. Switch with “Forward / Reverse” at the top left.</p>
 <h4>Forward: Enclavis → five languages</h4>
 <ul>
 <li>Output ships its own runtime, which supplies number formatting, dynamic arrays and the virtual file system that the target language lacks — generated files run as-is with no extra dependencies.</li>
@@ -15879,7 +15998,7 @@ End[Main]`
 </script>
 <script>
 /* ============================================================
-   Enclavis 工作台 v2.4.3
+   Enclavis 工作台 v2.4.5
    双视图切换 / 草稿自动保存 / 版本历史（IndexedDB）/ 分享链接
    ============================================================ */
 (function () {
@@ -16439,8 +16558,8 @@ End[Main]`
         note.id = "wbAboutNote";
         note.style.cssText = "margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--fg2)";
         note.innerHTML = window.TT(
-          "本文件已内置<b>双向转译器 v2.4.3</b>（Enclavis ⇄ JavaScript / Python / C++ / Java / C#）：点顶栏「转译器」切换；两边共用同一份解释器内核，编译器的代码可以一键送到转译器，转译结果也能一键回编译器运行。",
-          "This file also ships a <b>two-way transpiler (v2.4.3)</b> — Enclavis ⇄ JavaScript / Python / C++ / Java / C#. Use “Transpiler” in the top bar; both views share one interpreter core, so code moves either way in one click.");
+          "本文件已内置<b>双向转译器 v2.4.5</b>（Enclavis ⇄ JavaScript / Python / C++ / Java / C#）：点顶栏「转译器」切换；两边共用同一份解释器内核，编译器的代码可以一键送到转译器，转译结果也能一键回编译器运行。",
+          "This file also ships a <b>two-way transpiler (v2.4.5)</b> — Enclavis ⇄ JavaScript / Python / C++ / Java / C#. Use “Transpiler” in the top bar; both views share one interpreter core, so code moves either way in one click.");
         note.setAttribute("data-i18n-note", "1");
         sheet.appendChild(note);
       }
@@ -16607,12 +16726,12 @@ End[Main]`
     /* 简介弹窗 */
     txt("#aboutClose", "知道了", "Got it");
     var aboutSub = q("#aboutModal h3 .sub");
-    if (aboutSub) aboutSub.textContent = TT("v2.4.4 · 环境式过程语言 · 单文件编译器 + 双向转译器",
-      "v2.4.3 · environment-first procedural language · single-file compiler + transpiler");
+    if (aboutSub) aboutSub.textContent = TT("v2.4.5 · 环境式过程语言 · 单文件编译器 + 双向转译器",
+      "v2.4.5 · environment-first procedural language · single-file compiler + transpiler");
     var note = q("#wbAboutNote");
     if (note) note.innerHTML = TT(
-      "本文件已内置<b>双向转译器 v2.4.3</b>（Enclavis ⇄ JavaScript / Python / C++ / Java / C#）：点顶栏「转译器」切换；两边共用同一份解释器内核，编译器的代码可以一键送到转译器，转译结果也能一键回编译器运行。",
-      "This file also ships a <b>two-way transpiler (v2.4.3)</b> — Enclavis ⇄ JavaScript / Python / C++ / Java / C#. Use “Transpiler” in the top bar; both views share one interpreter core, so code moves either way in one click.");
+      "本文件已内置<b>双向转译器 v2.4.5</b>（Enclavis ⇄ JavaScript / Python / C++ / Java / C#）：点顶栏「转译器」切换；两边共用同一份解释器内核，编译器的代码可以一键送到转译器，转译结果也能一键回编译器运行。",
+      "This file also ships a <b>two-way transpiler (v2.4.5)</b> — Enclavis ⇄ JavaScript / Python / C++ / Java / C#. Use “Transpiler” in the top bar; both views share one interpreter core, so code moves either way in one click.");
 
     /* 转译器：顶栏 */
     txt("#viewTrans .brand .sub", "转译器", "transpiler");
@@ -16671,6 +16790,7 @@ End[Main]`
     applyStatic();
     /* 转译器里由脚本渲染的标题/按钮，需要它自己重画一次 */
     try { if (window.__transRefresh) window.__transRefresh(); } catch (e) { }
+    try { if (window.__refreshLimitLabel) window.__refreshLimitLabel(); } catch (e) { }
   };
 
   function boot() {

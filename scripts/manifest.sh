@@ -43,7 +43,7 @@ scripts/manifest.sh
 # 目录型文件（转译用例 + 十八示例基线）
 GLOBS="$(ls Enclavis_For_AI/scripts/xcases/*.encl Enclavis_For_AI/scripts/baseline/* 2>/dev/null || true)"
 {
-  echo "# MANIFEST.sha256 · Enclavis 工作台 v2.4.4 · 由 scripts/manifest.sh 生成，勿手改"
+  echo "# MANIFEST.sha256 · Enclavis 工作台 v2.4.5 · 由 scripts/manifest.sh 生成，勿手改"
   echo "# 校验: sha256sum -c MANIFEST.sha256"
   for f in $FILES $GLOBS; do [ -f "$f" ] && sha256sum "$f"; done
 } > MANIFEST.sha256

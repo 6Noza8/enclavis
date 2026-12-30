@@ -1,21 +1,21 @@
 ---
 name: enclavis-coding
 display_name: "Enclavis 编程助手"
-description: 用 Enclavis 语言（自创过程式语言 + 单文件工作台 v2.4.4）写代码、改代码、调错、解释语义，也用于给工作台本身加示例/改文案/校准语法。当用户提到 Enclavis、Enclavis工作台.html、.encl 文件、虚拟盘 C:// D://、#Engraphics / #Engames / #Enmusic / #Enfonts / #Enfile / #Enmaths，"用 Enclavis 写…"、"把这段翻译成 Enclavis"、"这段 Enclavis 为什么报错"，或提供新版本工作台要求按最新版校准签名时使用。不用于纯粹的 CSS 视觉设计讨论。
+description: 用 Enclavis 语言（自创过程式语言 + 单文件工作台 v2.4.5）写代码、改代码、调错、解释语义，也用于给工作台本身加示例/改文案/校准语法。当用户提到 Enclavis、Enclavis工作台.html、.encl 文件、虚拟盘 C:// D://、#Engraphics / #Engames / #Enmusic / #Enfonts / #Enfile / #Enmaths，"用 Enclavis 写…"、"把这段翻译成 Enclavis"、"这段 Enclavis 为什么报错"，或提供新版本工作台要求按最新版校准签名时使用。不用于纯粹的 CSS 视觉设计讨论。
 ---
 
 # Enclavis 编程助手
 
 Enclavis 是自创语言，语法细节**不能靠记忆**——每次写代码前先把「当前版本工作台的函数面」导出来当权威，写完必须实跑。
 
-**当前校准版本：v2.4.4**（144 个库函数 / 6 个库 / 步数上限 1,200,000 / 转译器 5 种目标语言 / 中·EN 双语界面）。
+**当前校准版本：v2.4.5**（144 个库函数 / 6 个库 / 默认档步数上限 1,200,000，档位可在顶栏 ⏱ 切换：12 万 / 120 万 / 500 万 / 关闭；单循环与递归深度随档位联动 / 转译器 5 种目标语言 / 中·EN 双语界面）。
 
 ## 核心闭环（四步，不要跳）
 
 **① 定位工作台 → ② 导出函数面 → ③ 写代码 → ④ 实跑验证**
 
 ```bash
-PKG=/path/to/Enclavis工作台-v2.4.4        # 解压后的包目录（含 Enclavis_For_AI/）
+PKG=/path/to/Enclavis工作台-v2.4.5        # 解压后的包目录（含 Enclavis_For_AI/）
 WB=$PKG/Enclavis工作台.html               # ① 用户本轮给的那个，否则取项目目录最新 mtime
 python3 $PKG/Enclavis_For_AI/scripts/extract_api.py "$WB" --out $PKG/Enclavis_For_AI/api --diff $PKG/Enclavis_For_AI/api/api_surface.json   # ②
 python3 $PKG/Enclavis_For_AI/scripts/run_enclavis.py "$WB" /tmp/x.encl                                          # ④ 输出面板原文
@@ -41,7 +41,7 @@ python3 $PKG/Enclavis_For_AI/scripts/audit_workbench.py "$WB"                   
 
 `api/signatures.md` 有 193 行，用 `Grep 'Forward' api/signatures.md` 精确检索，别整篇塞进上下文。
 
-## 写代码时必须遵守（v2.4.4 实测复核）
+## 写代码时必须遵守（v2.4.5 实测复核）
 
 1. 缩进即作用域，同层按列对齐（Tab / 空格可混用，只要同列）。
 2. 只有 `Start[x]` 配 `End[x]`；`If/For/While/Repeat/Claim` 没有 `EndIf/Next/Wend/EndClaim`。
@@ -54,7 +54,7 @@ python3 $PKG/Enclavis_For_AI/scripts/audit_workbench.py "$WB"                   
 6. 虚拟盘只有 `C:` / `D:`，**无「当前目录」**（路径写全）；**文件名（不含目录）全局唯一**（v2.4.0 起创建即查重报错）；同位置重名用 `Ifclash Replace|Remain`。
 7. `Openfile … From [路径]` **要求文件已存在**（没有先 `CreateFile`）；`Read` 的目标先 `Claim`；`Write` 是**整份覆盖**（一个文件=一段文本）。
 8. 交互 / 动画循环每轮 `Frames(1)`。
-9. 单次上限 **1,200,000 步**，超了报 `执行步数超过上限 1200000`；递归上限 **2000 层**（报 `调用层数过深（递归超过 2000 层）`）；循环必须能退出。
+9. 默认档单次上限 **1,200,000 步**（顶栏 ⏱ 可切 12 万 / 120 万 / 500 万 / 关闭限制；报错文案里的数字随档位显示），超了报 `执行步数超过上限 <档位值>`；递归默认上限 **2000 层**（随档位联动，报 `调用层数过深（递归超过 <档位值> 层）`）；循环必须能退出。
    整数只精确到 **2^53 = 9007199254740992**（`<num>` 是正式名，`<int>` 是别名）：`Fact/Perm/Comb` 越界直接报 `超出精确整数范围`，别写「能算大阶乘」的示例。数组在传参 / `Return` 处是深拷贝，五端一致。
 10. 字符串不能下标：`Cut<str>(s, 起始(1 基), 长度)`；数组 0 起、定长、赋值是深拷贝。
 11. `For` 的 `By` 可省，**省略等价 `By 1`**：`For i Is 0 Til 3` 输出 `0 1 2`（v2.4.0 实测）。`To` 含终值，`Til` 不含。**循环变量收尾是最后一个有效值**（`0 To 2` → `2`，未跑过保持原值）；`^` 右侧可负（`2 ^ -1 = 0.5`）。
@@ -103,9 +103,9 @@ python3 $PKG/Enclavis_For_AI/scripts/audit_workbench.py "$WB"                   
 
 ## 脚本
 
-| 脚本 | 作用 | v2.4.4 基线 |
+| 脚本 | 作用 | v2.4.5 基线 |
 |---|---|---|
-| `scripts/extract_api.py` | 解析 HTML 里的 `G('Name',[{name,type}],fn)` 注册表，导出签名 + 版本 + 步数上限，支持 `--diff` | 144 库函数 / 6 库 / 1,200,000 |
+| `scripts/extract_api.py` | 解析 HTML 里的 `G('Name',[{name,type}],fn)` 注册表，导出签名 + 版本 + 默认档步数上限，支持 `--diff` | 144 库函数 / 6 库 / 默认档 1,200,000 |
 | `scripts/run_enclavis.py` | 无头 Chromium 注入代码 → 点运行 → 读 `.out` 面板原文（退出码 0=跑完，1=环境问题） | 冒烟 4 步；圣诞树 125 步 |
 | `scripts/audit_workbench.py` | 无头切到转译器 → 点自检 → 回传版本号 + 自检表 | 30 次 · 错误 0 · 提示 60 · 往返失败 0 |
 | `scripts/xcheck.js` | 转译 → 真跑 → 与解释器逐字比对（C++ / Java / C# 真编译）；`// xcheck: js` 限定目标 | 31 组全绿（3 组只比 JS：X14 / X18 / X19） |
